@@ -2,7 +2,9 @@
 
 [返回总览](../README.md) · **[打开复合学习交互页 ↗](https://boboboom-pyu.github.io/AGX-Simulation-Demo/composite/)** · [上一项研究](../cleaning/README.md)
 
-离线打开 `composite/index.html`。本页仅展示复合学习研究的 4 个算例，默认从自由空间学习开始。
+离线打开 `composite/index.html`。本页仅展示复合学习研究的 4 个算例，默认从自由空间学习开始。选择“无载采集”查看积分窗口，切回复合学习并点击“停驻特写”。在“参数学习”中选择第 17 个分量。接触工况可在机械臂、工具和整车视角之间切换。
+
+**影片**　[52 秒完整影片](media/Composite_learning.mp4) · [短片与曲线](https://boboboom-pyu.github.io/AGX-Simulation-Demo/composite/clips.html)
 
 **当参考停止、跟踪误差已经很小时，历史记录还能否改善动力学预测？** 先在无外载的停驻段隔离历史学习项，再检查进入接触后的力平衡和不同法向刚度下的响应。
 

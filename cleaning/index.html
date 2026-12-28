@@ -1,57 +1,826 @@
 <!doctype html>
-<html lang="zh-CN">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>液压清扫与接触控制 · AGX Simulation Demo</title>
-  <link rel="stylesheet" href="../assets/style.css">
-</head>
-<body class="cleaning">
-  <header>
-    <div class="wrap bar">
-      <a class="brand" href="../index.html">
-        <svg viewBox="0 0 42 42" width="36" height="36" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true">
-          <rect width="42" height="42" rx="10" fill="var(--accent)" stroke="none"/>
-          <path d="M6 31h16M14 31l-4-12L24 9l8 15" stroke-linecap="round"/>
-          <circle cx="10" cy="19" r="3" fill="var(--accent)"/><circle cx="24" cy="9" r="3" fill="var(--accent)"/>
-          <path d="M36 23q-1 12-13 7l8-7Z" stroke-width="2" fill="currentColor"/>
-        </svg>
-        AGX <span>Simulation Demo</span>
-      </a>
-      <button id="language">EN</button>
-      <a id="access" href="https://github.com/Boboboom-pyu/AGX-Simulation-Demo/issues/new?template=access.yml" target="_blank" rel="noopener"></a>
-    </div>
-  </header>
-  <main class="wrap">
-    <div class="study"><a id="back" href="../index.html">← 研究总览</a><span id="topic"></span></div>
-    <h1>液压清扫与接触控制</h1>
-    <p id="question"></p>
-    <nav id="cases"></nav>
-    <section class="display">
-      <div class="screen">
-        <video controls muted playsinline preload="auto" id="movie"></video>
-        <div class="caption"><b id="scene"></b><span id="clock"></span></div>
-      </div>
-      <div class="panel">
-        <div class="panelHead"><strong id="plotTitle"></strong><div id="metrics"></div></div>
-        <div id="legend"></div>
-        <div class="graph">
-          <canvas id="chart" role="slider" tabindex="0" aria-valuemin="0"></canvas>
-        </div>
-        <div id="hint"></div>
-      </div>
-    </section>
-    <div id="events"></div>
-    <aside>
-      <strong id="label"></strong>
-      <div><b id="finding"></b><p id="note"></p></div>
-    </aside>
-    <footer><span id="scope"></span><a href="https://github.com/Boboboom-pyu/AGX-Simulation-Demo">GitHub ↗</a></footer>
-    <noscript>请启用 JavaScript 以查看交互回放。 Enable JavaScript to use this replay.</noscript>
-  </main>
-  <script>window.traces = {};</script>
-  <script src="traces.js"></script>
-  <script src="cases.js"></script>
-  <script src="../assets/replay.js"></script>
-</body>
-</html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>液压清扫仿真 1.0</title>
+<style>
+:root{--ink:#142635;--blue:#006785;--line:#617788;--brown:#945413;--red:#aa391e;--violet:#544f92;--rule:#d6e1e5;--soft:#e9f2f5;--paper:#fff;--bg:#f3f6f7;font:15px/1.45 'Segoe UI',Arial,sans-serif;color:var(--ink);background:var(--bg);font-variant-numeric:tabular-nums}
+*{box-sizing:border-box}body,h1,h2,h3,p{margin:0}a{color:var(--blue);text-underline-offset:4px}button,select,input{font:inherit;color:inherit;cursor:pointer}button,select,.boxlink{border:1px solid #bccdd4;border-radius:5px;padding:7px 12px;background:white;font-size:13px;font-weight:550;line-height:1.45;text-decoration:none}button:hover,select:hover,.boxlink:hover{background:#e9f3f6;border-color:var(--blue)}:focus-visible{outline:3px solid #e6aa46;outline-offset:2px}header{background:white;border-top:4px solid var(--blue);border-bottom:1px solid var(--rule)}.wrap{max-width:1390px;padding:0 36px;margin:auto}header .wrap{padding-top:22px}.flex,.title,.tools,.player,.legend,.exports,.tabs,.heading,.rail,.numbers,.sectiontop,.sub{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.title,.sectiontop,.heading,.rail,.sub{justify-content:space-between}.kicker{color:var(--blue);font-size:11px;letter-spacing:.15em;text-transform:uppercase;font-weight:700}h1,h2,h3,.serif{font-family:'Times New Roman',serif}h1{font-size:clamp(28px,3vw,40px);font-weight:normal;line-height:1.16;letter-spacing:-.02em;margin:3px 0 6px}h2{font-weight:normal;font-size:27px;line-height:1.18}h3{font-size:19px;font-weight:500;line-height:1.2}.muted,small,footer{color:#526979}.muted,small{font-size:13px}.exports{gap:8px}.tabs{gap:22px;padding-top:9px}.tabs button{display:flex;align-items:center;gap:7px;border:0;border-radius:0;border-bottom:3px solid transparent;background:none;padding:13px 0;color:#506877}.tabs button span{font-size:11px;font-weight:500;color:#647c8a}.tabs button[aria-pressed=true],.tabs button:hover{color:var(--blue);border-color:var(--blue)}.tabs button[aria-pressed=true] span{color:var(--blue)}.sectiontop{padding:18px 0 14px}.sectiontop .muted{margin-top:4px}.tools{gap:8px}.tools label{display:flex;gap:7px;align-items:center;font-size:12px;color:#4f6776}.tools select{color:var(--ink);font-size:13px;padding-right:6px}.panel,.card,.scene{border:1px solid var(--rule);border-radius:8px;background:var(--paper);min-width:0;overflow:hidden}.panel{padding:15px 18px 12px}.player{flex-wrap:nowrap;gap:14px}.play{min-width:94px;background:var(--blue);border:1px solid var(--blue);color:white}.play:hover{background:#065772}.clock{min-width:80px;font-size:20px;white-space:nowrap;font-family:Consolas,monospace;letter-spacing:-.04em}.player input{display:block;width:100%;min-width:55px;margin:0;accent-color:var(--blue);height:26px}.rail{margin-top:8px;gap:6px}.rail .flex{gap:6px}.rail button{border:1px solid var(--rule);font-size:12px;background:#f8fafb;padding:4px 9px;color:#3c5869}.rail button:hover{background:var(--soft);color:var(--blue)}#stage{font-size:12px;color:var(--blue);font-weight:600}.grid{margin:15px 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.grid.over{grid-template-columns:.92fr 1.08fr 1.08fr}.scene{grid-row:span 2;display:flex;flex-direction:column}.scene .heading,.card .heading{padding:14px 16px 0}.heading{gap:5px}.heading>small{font-size:12px}.scene svg{display:block;width:100%;min-height:236px;max-height:375px;margin:auto}.scene .caption{font-size:12px;color:#526979;padding:0 16px 12px}.numbers{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;background:var(--rule);border-top:1px solid var(--rule)}.numbers div{padding:10px 15px;background:#f9fbfc}.numbers span{display:block;font-size:12px;color:#526979}.numbers b{font-family:'Times New Roman',serif;font-size:21px;font-weight:500}.legend{padding:7px 14px 0;gap:6px 14px;font-size:12px;color:#42596a}.legend span{display:flex;gap:5px;align-items:center}.legend b{font-weight:600;color:var(--ink)}.sw{width:17px;display:inline-block;border-top:2.5px solid}.plot{position:relative;margin:4px 12px 10px 8px;height:205px;touch-action:pan-y;cursor:crosshair}.over .plot{height:170px}.plot canvas{display:block;width:100%;height:100%}.hair,.dot{pointer-events:none;position:absolute;top:0}.hair{width:1px;border-left:1px dashed #506e81}.dot{width:8px;height:8px;border-radius:50%;transform:translate(-50%,-50%);border:1px solid white}.reading{background:#e7f0f3;border-left:3px solid var(--blue);padding:14px 18px;font-size:14px}.reading strong{font-weight:650}.reading p+p{margin-top:4px}.sub{margin:16px 0;font-size:13px}.sub .flex{gap:18px}.tablewrap{overflow:auto}table{width:100%;border-collapse:collapse;text-align:right;font-size:14px}td,th{padding:10px 13px;border-bottom:1px solid var(--rule);white-space:nowrap}th:first-child,td:first-child{text-align:left}th{font-weight:600;background:#f2f6f8;font-size:12px;color:#526979}tr:last-child td{border-bottom:0}.tablewrap .heading{padding:14px 15px}footer{padding:0 0 30px;margin-top:24px;font-size:12px}footer summary{cursor:pointer;font-size:13px;color:var(--blue);font-weight:550}footer p{max-width:1000px;margin:8px 0}.flow{gap:7px;margin:10px 0}.flow button{font-size:12px;color:var(--blue);padding:5px 10px}
+@media(max-width:1100px){.wrap{padding:0 22px}.tabs{gap:16px}.grid.over{grid-template-columns:repeat(2,minmax(0,1fr))}.scene{grid-row:span 2}.over .card:nth-child(4){grid-column:1}.over .plot{height:183px}.exports{gap:5px}.scene svg{max-height:335px}}
+@media(max-width:760px){.wrap{padding:0 14px}.title{gap:6px}header .wrap{padding-top:14px}.exports .boxlink{font-size:12px;padding:5px 9px}.tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 5px}.tabs button{padding:9px 0 6px;gap:4px;font-size:12px;justify-content:center}.tabs button span{display:none}.sectiontop{padding:14px 0 11px;gap:8px}.sectiontop h2{font-size:24px}.tools{gap:5px}.tools label{gap:4px}.tools select{padding:6px 4px;font-size:12px}.grid,.grid.over{grid-template-columns:1fr;gap:10px;margin:10px 0}.scene{grid-row:auto}.scene svg{height:260px;min-height:0}.player{display:grid;grid-template-columns:auto 1fr auto;gap:6px 12px}.clock{text-align:center;font-size:18px}.player input{grid-column:1/-1;grid-row:2}.play{min-width:81px}.panel{padding:11px 12px}.rail{margin-top:3px}.rail button{padding:4px 6px;font-size:11px}.rail .flex{gap:4px}.heading{padding:12px 12px 0}.legend{gap:5px 10px}.plot,.over .plot{height:182px}.reading{padding:11px 12px;font-size:13px}.numbers div{padding:8px 14px}h3{font-size:18px}.sub{margin:12px 0}.sub .flex{gap:10px}.sub button{font-size:12px}.muted{font-size:12px}}
+#route{margin:12px 0 0}#route:empty{display:none}.path{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:22px}.path button{position:relative;padding:8px 10px;min-width:0;text-align:left;font-size:13px;border-color:#c5d6dd;color:#365567}.path button[aria-pressed=true]{border-color:#006785;background:#e6f2f5;box-shadow:inset 0 2px #006785;color:#00516d}.path button:not(:last-child):after{content:'→';position:absolute;left:calc(100% + 3px);top:calc(50% - 14px);font:19px/1.4 'Times New Roman';color:#617788}.path output{display:block;color:#142635;margin-top:1px;font:16px/1.2 'Times New Roman',serif}.path .eq{float:right;font-size:11px;color:#57717e;font-weight:400}.feedback{display:flex;justify-content:space-between;color:#506877;font-size:12px;margin:6px 0 0;gap:4px 10px;flex-wrap:wrap}.feedback span:first-child{color:#006785}.feedback span:last-child{font-size:12px}.path button:hover{border-color:#006785}.over{margin-top:11px}@media(max-width:1100px){.path .eq{display:none}.path button{font-size:12px;padding:7px}.path output{font-size:14px}.path{gap:19px}}@media(max-width:760px){.path{grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}.path button:not(:last-child):after{display:none}.path button:last-child{grid-column:1/-1}.path button:last-child output{float:right;margin:0}.path .eq{display:none}.feedback{font-size:11px}.feedback span:last-child{display:none}}
+[hidden]{display:none!important}.tabs{justify-content:space-between;gap:0 8px}.tabs button{font-size:13px;gap:5px}.tabs button span{font-size:10px}.tabs button:last-child{color:var(--blue)}.formula{font:19px/1.5 'Times New Roman',serif;background:#f0f6f8;padding:10px;margin:12px 0;color:#164b60;overflow-wrap:anywhere}.math{overflow:auto}.math p{margin:10px 0;color:#42596a;line-height:1.55;font-size:14px}.coeff{display:grid;grid-template-columns:95px 1fr 105px;align-items:center;font-size:12px;margin:9px 0}.coeff>div{height:17px;background:linear-gradient(90deg,transparent 49.6%,#9cb1bd 49.6%,#9cb1bd 50.4%,transparent 50.4%);position:relative}.coeff i{position:absolute;top:2px;height:13px}.coeff b{text-align:right;font-family:Consolas,monospace;font-weight:400}.cinema{display:grid;grid-template-columns:minmax(0,1fr) 215px;grid-column:1/-1;gap:18px;background:#081522;border-radius:9px;padding:14px;align-items:center}.cinema video{width:100%;height:auto;aspect-ratio:16/9;max-height:72vh;display:block}.chapters{display:flex;gap:5px;flex-direction:column}.chapters h3{color:white;padding:0 0 10px 4px}.chapters button{text-align:left;font-weight:450;background:#102538;border:1px solid #2b4253;color:#e6f5fc}.chapters button:hover,.chapters button[aria-pressed=true]{border-color:#62efd0;color:#62efd0}.chapters small{color:#9cb8c7;font:12px Consolas,monospace;margin-right:6px}.chapters a{text-align:center;margin-top:6px}.math td,.math th{padding:8px;font-size:12px}.plot{overflow:visible}.tabs button{line-height:1.5}#tools .mainfilm{color:white;background:#006785}#tools .mainfilm:hover{background:#005671}.tabs{display:grid;grid-template-columns:repeat(12,auto);gap:0 4px}
+@media(max-width:1240px){.tabs{grid-template-columns:repeat(6,1fr);text-align:center}.tabs button{justify-content:center;padding:8px 0 5px}.cinema{grid-template-columns:1fr}.chapters{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}.chapters h3,.chapters a{grid-column:1/-1}.chapters h3{padding-bottom:4px}}@media(max-width:760px){.tabs{grid-template-columns:repeat(4,1fr)}.tabs button{font-size:12px}.cinema{padding:6px}.chapters{grid-template-columns:repeat(2,minmax(0,1fr))}.chapters button{font-size:12px;padding:6px 5px}.chapters small{font-size:10px;margin-right:1px}.math{padding:12px}.coeff{grid-template-columns:85px 1fr 86px}.math td,.math th{padding:5px}.formula{font-size:16px}.tools{flex-wrap:wrap}#tools label{max-width:100%}.tools select{min-width:0;max-width:240px}}
+
+.grid.over{grid-template-columns:1.17fr 1fr 1fr}.scene .heading{padding:10px 13px 6px}.scene .heading button,.scene #rigTabs button,.scene .viewModes button{font-size:12px;padding:4px 8px;border-radius:4px;line-height:1.45}
+#rigTabs,.viewModes{display:flex;align-items:center;flex-wrap:wrap;gap:5px;padding:3px 12px 9px}.scene #rigTabs button{flex:1 0 auto;padding:5px 4px}.scene button[aria-pressed=true]{color:#005978;background:#e2f3f8;border-color:#83b8c6}.viewModes{padding:8px 12px 6px}.viewModes small{margin-left:auto;font-size:12px}.scene .caption{padding:0 13px 10px;min-height:43px}
+#rigView{background:#0d1e2e;position:relative;min-height:285px;flex:1 0 285px;cursor:grab;overflow:hidden;touch-action:none;user-select:none}#rigView:active{cursor:grabbing}
+#rigView canvas,#rigView svg{display:block;position:absolute;inset:0;width:100%;height:100%;min-height:0;max-height:none;margin:0;pointer-events:none}
+#rigLive{font:12px/1.4 Consolas,monospace;letter-spacing:.03em;background:#11293c;color:#8bf6df;padding:6px 12px;white-space:pre-wrap;border-top:1px solid #294559}
+.grid.over .card{display:flex;flex-direction:column}.over .plot{flex:1 0 166px}.grid.over.largeRig{grid-template-columns:repeat(2,minmax(0,1fr))}.largeRig .scene{grid-column:1/-1;grid-row:auto}.largeRig #rigView{flex-basis:clamp(375px,61vh,850px)}.largeRig .numbers{grid-template-columns:repeat(4,1fr)}.largeRig .scene .caption{min-height:0}.largeRig #rigTabs{max-width:550px}
+@media(max-width:1100px){.grid.over{grid-template-columns:repeat(2,minmax(0,1fr))}.grid.over .scene{grid-column:1/-1;grid-row:auto}.grid.over .card:nth-child(4){grid-column:auto}#rigView{flex-basis:380px}.numbers{grid-template-columns:repeat(4,1fr)}.scene .caption{min-height:0}}
+@media(max-width:760px){.grid.over,.grid.over.largeRig{grid-template-columns:1fr}.grid.over .numbers{grid-template-columns:repeat(2,1fr)}#rigView{flex-basis:310px;min-height:0}.largeRig #rigView{flex-basis:54vh}.scene #rigTabs button{font-size:11px;padding:5px 3px}#rigTabs{gap:4px;padding:2px 8px 8px}}
+#language{color:var(--blue);min-width:74px}.exports .boxlink{white-space:nowrap}
+:lang(zh-CN):root{font-family:'Segoe UI','Microsoft YaHei','PingFang SC',sans-serif}
+html:lang(zh-CN) :is(h1,h2,h3){font-family:'Times New Roman','Songti SC','SimSun',serif;font-weight:600;line-height:1.32}
+html:lang(zh-CN) :is(.reading,footer p,.math p){line-height:1.8}html:lang(zh-CN) .tabs button{font-size:14px}
+html:lang(zh-CN) .reading a{white-space:nowrap}
+@media(max-width:760px){html:lang(zh-CN) .tabs button{font-size:12px}.tools .mainfilm{font-size:12px;padding:6px 8px}
+html:lang(zh-CN) h1{font-size:clamp(20px,6vw,28px);text-wrap:balance}html:lang(zh-CN) #marks{gap:3px}html:lang(zh-CN) #marks button{padding-inline:4px}}
+header .wrap{padding-top:14px}h1{font-size:clamp(24px,2.45vw,34px)}.title{gap:5px}
+#cases{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:8px 0 0}
+#cases button{background:#f6f9fa;border:1px solid #d6e2e7;border-radius:7px;display:flex;align-items:center;gap:12px;padding:10px 15px;text-align:left;font-size:16px}
+#cases .idx{font:13px Consolas,monospace;color:var(--blue);font-weight:600}
+#cases button small{font-size:12px;font-weight:400}
+#cases button time{font:13px Consolas,monospace;margin-left:auto;white-space:nowrap}
+#cases button:hover{border-color:var(--blue)}#cases button[aria-pressed=true]{color:white;background:#006785;border-color:#006785}
+#cases button[aria-pressed=true] :is(small,.idx){color:#d1f1f8}
+.tabs{grid-template-columns:repeat(9,auto);gap:0 6px;padding-top:3px}.tabs button{padding:9px 0}
+.sectiontop{padding:14px 0 11px}.sectiontop h2{font-size:24px}
+#clipPanel{max-width:min(94vw,1100px);width:94vw;border:0;border-radius:10px;background:#0c1f30;color:white;padding:12px;box-sizing:border-box}
+#clipPanel::backdrop{background:#081823bd}#clipPanel video{width:100%;aspect-ratio:16/9;max-height:72vh;display:block;object-fit:contain}
+#clipPanel .heading{padding:1px 0 10px;gap:8px}#clipPanel .heading button,#clipPanel a{color:var(--blue)}
+#clipPanel h3{padding-left:5px}.chapters button[data-clip]{background:#163a4a}
+.scene .viewModes button[data-focus="4"]{color:#73501d;border-color:#d9b26c;background:#fff7e9}
+.scene .viewModes button[data-focus="4"][aria-pressed=true]{color:#fff;background:#82520c;border-color:#82520c}
+@media(max-width:960px){#cases button{gap:7px;padding:10px;font-size:14px}#cases button small{display:none}
+.tabs{grid-template-columns:repeat(5,1fr)}.tabs button{padding:6px 0}}
+@media(max-width:700px){#cases{gap:5px}#cases button{padding:7px 3px;text-align:center;display:grid;justify-items:center;gap:2px;font-size:12px}
+#cases .idx{display:none}#cases button time{margin:0;font-size:11px}.tabs{grid-template-columns:repeat(3,minmax(0,1fr))}
+.tabs button,.tabs button span,html:lang(zh-CN) .tabs button{font-size:11px}.tabs button{padding:4px 0}
+.title{align-items:end}.sectiontop h2{font-size:21px}.exports .boxlink{font-size:11px;padding:5px 7px}
+#clipPanel .heading button,#clipPanel a{font-size:12px;padding:5px 8px}.title h1{margin-bottom:0}}
+</style><style>.exports{flex-wrap:wrap}#mini{white-space:nowrap}</style></head><body>
+<header><div class="wrap"><div class="title"><div><div class="kicker"><a id="homeLink" href="../index.html" style="text-decoration:none">← AGX Simulation Demo</a> &nbsp; / &nbsp; AGX Dynamics 2.50</div><h1>Hydraulic cleaning 1.0</h1></div><div class="exports"><button type="button" class="boxlink" id="language" lang="en">English</button><a class="boxlink" id="mini" href="clips.html">Video charts</a></div></div><nav id="cases" aria-label="Simulation cases"></nav><nav class="tabs" aria-label="Analysis modules" id="tabs"></nav></div></header>
+<main class="wrap"><div class="sectiontop"><div><h2 id="topic"></h2><p class="muted" id="intro"></p></div><div id="tools" class="tools"></div></div>
+<div class="panel" id="transport"><div class="player"><button class="play" id="play">▶&ensp;Play</button><output class="clock" id="clock" for="scrub"></output><input type="range" aria-label="Replay time" id="scrub" min="0" max="7999" step="1" value="2000"><select id="speed" aria-label="Playback speed"></select></div><div class="rail"><div class="flex" id="marks"></div><div id="stage"></div></div></div>
+<div id="route"></div><div class="grid" id="grid"></div><div id="insight" class="reading"></div><div class="sub"><span class="muted">Hover or tap a plot to move all cursors. Use the slider’s arrow keys for individual samples.</span><div class="flex"><a id="figure" target="_blank"></a><button id="csv">Export plotted data ↓</button></div></div><div id="report"></div>
+<footer><details><summary>Signal definitions, workflow and data provenance</summary><div class="flex flow" id="flow"></div><p>The replay uses simplified display meshes, three URDF joint axes, two locked joints and six pin centers estimated from the lug bores. The stationary vehicle shows the backhoe_loader_3 chassis, cab, wheels and front loader. The vehicle exterior, retaining caps and drum end plates are for display only. J1, J2 and J3 select the boom, arm and brush linkage. A and B are barrel and rod pin centers. The pin distance is in mm. Signed moment arm H = dL/dq comes from the displayed pin geometry. The torque readout multiplies H by the recorded axial force. Drag to orbit, or choose Side for an orthographic elevation. This view replays saved samples and does not recompute contact.</p><p>The overview follows one regularized initial estimate. The Learning view instead uses nominal initial estimates for the paired runs. The face model uses fₙ = max(0, −kₑg). A negative gap denotes compression. The offset δ is a virtual spring setting. For Fig. 12, ξ = (δ − c)/r and B(ξ) = 2 atanh(ξ). The mechanical tracking error s = v − vᵣ is reconstructed from joint and task records. Pressure values are in MPa. Force errors satisfy zᶠ = Fᶠ − Fᶜ and zʰ = Fʰ − Fᶠ.</p><p>For the 8 s straight pass, hold statistics use [7.5, 8) s. The sweep uses [2, 7) s. Impact time starts at the first sample with fₙ ≥ 1 N in each run. The final time shown is the last recorded sample. Plots use interpolated display samples. Exported CSVs contain sampled display values. Summary metrics use the original double-precision arrays. At a half-step between two samples, the earlier available sample is shown.</p></details></footer></main>
+<dialog id="clipPanel" aria-labelledby="clipName"><div class="heading"><h3 id="clipName"></h3><div class="flex"><a class="boxlink" id="clipSave" download></a><button id="clipClose"></button></div></div><video id="clipVideo" controls playsinline preload="none"></video></dialog>
+<script src="../assets/arm.js"></script>
+<script src="viewer/samples.js"></script>
+<script>displayData.rig={...displayArm,wall:displayData.wallProfile};</script>
+<script>
+'use strict';
+const $=id=>document.getElementById(id), db=displayData, C=['#006785','#945413','#544f92','#aa391e','#617788','#142635'];
+function vec(id,k){
+ let v=db[id].columns[k];
+ if(typeof v==='string'){
+  const x=atob(v),q=Uint8Array.from(x,c=>c.charCodeAt(0));
+  const raw=new Float32Array(q.buffer),ticks=db[id].displayTicks;
+  v=raw;
+  if(ticks && k!=='xyz'){
+   v=new Float32Array(ticks.at(-1)+1);
+   for(let j=1;j<ticks.length;j++){
+    const a=ticks[j-1],b=ticks[j],delta=raw[j]-raw[j-1];
+    for(let t=a;t<b;t++)v[t]=raw[j-1]+delta*((t-a)/(b-a));
+   }
+   v[ticks.at(-1)]=raw.at(-1);
+  }
+  db[id].columns[k]=v;
+ }
+ if(!v)throw Error('Unknown series '+id+' '+k);
+ return v;
+}
+const meta=id=>db[id].meta,fmt=(v,n=2)=>Number(v).toFixed(n).replace(/^-0\.00$/,'0.00'),clip=(v,x,y)=>Math.max(x,Math.min(y,v));
+let block=4,tab=0,design='B',face='N',cyl='1',ms=2000,prior=2000,speed=1,plots=[],active=false,frame=0,last=0,pos=0;
+const routeIds=['stroke','reference','impact','learning','hydraulics','removal','free','tracking','residuals','long','model','film'];
+const order=[0,10,6,1,2,3,7,4,8,9,5,11];let joint='1',mode='1',run='paper',diagnostic='normal',zoom='full';
+const runs={paper:'Regularized fit',cold_history:'Composite · nominal start',cold_online:'Online · nominal start'};
+const modes=Object.fromEntries(Array.from({length:17},(_,i)=>[i+1,'θ '+(i+1)]));
+const precision=v=>Math.abs(v)>0&&Math.abs(v)<.001?Number(v).toExponential(3):fmt(v,5);
+function modelPanel(){
+ const m=db.model,j=Number(mode)-1;const units=['kg','kg·m','kg·m','kg·m','kg·m²','kg·m²','kg·m²','kg·m²','kg·m²','kg·m²'];
+ const cells=m.labels.map((name,i)=>[name.replace('arm_out.','Arm.').replace('brush_linkage.','Brush.').replace('boom.','Boom.'),units[i%10],precision(m.nominal[i]),precision(m.truth[i]),precision(m.P[j][i]),precision(m.T[j][i]),precision(m.T[j][i]*m.truth[i])]);
+ const order=cells.map((_,k)=>k).sort((x,y)=>Math.abs(m.T[j][y]*m.truth[y])-Math.abs(m.T[j][x]*m.truth[x]));
+ const names=order.slice(0,5);
+ $('grid').innerHTML=`<section class="panel math"><h3>Physical coordinates</h3><p>The locked links form three rigid segments. Each has ten coefficients about its active joint origin O.</p><div class="formula">πᵢ = [m, hₓ, hᵧ, h<sub>z</sub>, Iₓₓ, Iᵧᵧ, I<sub>zz</sub>, Iₓᵧ, Iₓ<sub>z</sub>, Iᵧ<sub>z</sub>]ᵀ</div><p>Mass m is in kilograms. The first moment h = mc sets the gravitational moment. I<sub>O</sub> is the symmetric inertia tensor about the joint origin.</p><div class="formula">I<sub>O</sub> = R I<sub>C</sub> Rᵀ + m(‖c‖²I − ccᵀ)</div><p>The simulation masses of the boom, combined arm and brush assembly are 2.350, 5.500 and 3.305 kg.</p></section>
+ <section class="panel math"><h3>Euler–Lagrange model</h3><div class="formula">M v̇ + C v + G = HᵀFₕ + JᵀFₑ</div><p>For fixed motion, each coefficient multiplies one torque column. The regressor is linear in the inertial parameters.</p><div class="formula">M v̇ᵣ + C vᵣ + G = Y₃₀ π = Yᵣ θ</div><div class="formula">θ = SPπ &nbsp; · &nbsp; Yᵣ = Y₃₀ Pᵀ S⁻¹</div><p>P has 17 orthonormal rows and S stores their positive singular values. The basis depends on the locked geometry. The chamber and valve parameters remain separate.</p></section>
+ <section class="panel math"><h3>Coordinate θ<sub>${mode}</sub> · largest signed contributions</h3><p>Each bar is one term of (SP)ⱼₖ πₖ, evaluated with the simulated coefficients. The table below includes all 30 terms.</p>${names.map(i=>{let v=m.T[j][i]*m.truth[i],width=48*Math.abs(v)/Math.max(1e-20,Math.abs(m.T[j][names[0]]*m.truth[names[0]]));return `<div class="coeff"><span>${cells[i][0]}</span><div><i style="width:${width}%;left:${v<0?50-width:50}%;background:${v<0?C[1]:C[0]}"></i></div><b>${precision(v)}</b></div>`}).join('')}</section>
+ <section class="panel math"><h3>Numerical check · θ<sub>${mode}</sub></h3><p>The regularized estimate uses the unloaded record and the nominal prior. The simulated truth is reserved for evaluation.</p><table><thead><tr><th>Coordinates</th><th>Nominal</th><th>Truth</th><th>Fit</th></tr></thead><tbody>${[1,m.scale[j]].map((s,i)=>`<tr><td>${i?'Pπ':'SPπ'}</td>${['base_nominal','base_truth','base_fit'].map(k=>`<td>${precision(m[k][j]/s)}</td>`).join('')}</tr>`).join('')}</tbody></table><p>Unscaled least-squares value &nbsp; <b>${precision(m.base_ols[j]/m.scale[j])}</b> &nbsp; · &nbsp; Scale &nbsp; <b>${precision(m.scale[j])}</b></p><button id="toFree">See θ ${mode} during identification →</button></section>`;
+ $('toFree').onclick=()=>go(6);
+ table('All physical coefficients and the selected row of the transformation',['Segment / term','SI unit','Nominal','Simulation','Pⱼₖ','(SP)ⱼₖ','Contribution'],cells);
+ return '<strong>Each base coordinate combines several physical terms.</strong> Select θ 17 to see how a weak direction affects the unregularized estimate. Across 80 recorded poses, the largest difference between the two torque parameterizations was 1.99 × 10⁻¹³ N·m. This verifies the factorization. It leaves individual mass accuracy undetermined.';
+}
+function filmPanel(){
+ $('grid').innerHTML=`<div class="cinema"><video id="movie" controls playsinline preload="metadata" poster="media/poster.jpg" src="media/Hydraulic_Contact.mp4"></video><div class="chapters"><h3>Simulation clips</h3><button data-clip="0"><small>12 s</small> Basic simulation</button><button data-clip="9"><small>17 s</small> Long path</button><button data-clip="5"><small>8 s</small> Particle test</button><h3>Chapter selection</h3>${[[0,'Free-space motion'],[6,'Approach'],[10,'Contact detail'],[14,'Cylinder detail'],[18,'Upper vertical wall'],[23,'First join'],[27,'Turning normal'],[31,'Lower incline'],[35,'Material removal']].map(([t,name])=>`<button data-sec="${t}"><small>00:${String(t).padStart(2,'0')}</small> ${name}</button>`).join('')}<a class="boxlink" href="media/Hydraulic_Contact.mp4" download>Full film ↓</a></div></div>`;
+ document.querySelectorAll('[data-clip]').forEach(b=>b.onclick=()=>openClip(+b.dataset.clip));
+ const v=$('movie'),items=Array.from(document.querySelectorAll('[data-sec]'));v.ontimeupdate=()=>items.forEach((b,i)=>b.setAttribute('aria-pressed',v.currentTime>=+b.dataset.sec && v.currentTime<(items[i+1]?+items[i+1].dataset.sec:44)));
+ items.forEach(b=>b.onclick=()=>{v.currentTime=+b.dataset.sec;v.play()});
+ return '<strong>43-second presentation · 1600 × 900 · 25 fps.</strong> The film uses the original arm meshes and saved AGX joint positions. The technical display, fixed mounting pedestal and drum markings are render details. The long path and the granular pass are separate cases. The simulation clock in the corner identifies the time in each run.';
+}
+function addedViews(){
+ let note='';
+ if(tab===6){
+ const f=(k,n,c,d)=>line('free',k,n,c,d),q=(k,n,c,d)=>line('prefix',k,n,c,d);
+ chart('Joint '+joint+' position','deg',[f('q_deg'+joint,'Recorded'),f('qd_deg'+joint,'Command',1,true)],{local:true,digits:3});
+ chart('Joint position errors','deg',[1,2,3].map((j,i)=>f('qerr_deg'+j,'Joint '+j,i,i===1)),{digits:3});
+ chart('Drum position errors','mm',[f('cart_err_mm1','x'),f('cart_err_mm2','z',1,true),f('cart_norm_mm','Norm',2)]);
+ chart('Selected base coordinate','scaled units',[q('theta'+mode,'Fit θ '+mode),q('truthline'+mode,'Truth',1,true)],{step:true,local:true,digits:6});
+ chart('Parameter error norm','scaled units',[q('theta_error','‖θ̂ − θ‖')],{step:true,log:true,digits:6});
+ chart('Held-out torque RMS','N·m',[q('valid_Nm','Validation',1)],{step:true,log:true,digits:6});
+ note='<strong>Record collection and estimation are separate.</strong> A fixed nominal controller tracked a 12 s multisine. Each step refits only completed 100 ms windows. The scaled parameter error fell from 17.82 to 0.00450 with 48 intermediate increases. The held-out trajectory never entered the fit. Position errors are from the original free motion. ';
+ const d=db.diagnostics.free;table('Free motion  ·  Tracking and record quality',['Joint 1 RMS','Joint 2 RMS','Joint 3 RMS','Drum RMS','First numerical rank 17','Final condition number'],[[...d.joint_rms_deg.map(v=>fmt(v,3)+'°'),fmt(d.cart_rms_mm)+' mm',d.full_rank_s+' s','507.4']]);
+ }
+ if(tab===7){
+ const f=(k,n,c,d)=>line('trk_'+run,k,n,c,d),d=db.diagnostics[run],h=d.hold;
+ chart('Tangential position','mm',[f('t_ref_mm','Planned',1,true),f('t_actual_mm','Actual')],{shade:[2000,7000]});chart('Tangential position error','mm',[f('et_mm','eₜ',2)],{shade:[2000,7000]});
+ chart('Normal advance toward the face','mm',[f('n_virtual_mm','Virtual δ',1,true),f('n_actual_mm','Actual'),f('n_spring_mm','Deflection',2)],{shade:[7500,8000]});
+ chart('Clearance and compression','mm',[f('gap_mm','Gap'),f('compression_mm','Indentation',1,true)]);
+ chart('Normal tracking errors','mm',[f('n_spring_mm','To virtual point'),f('n_nominal_error_mm','To nominal point',1,true)]);
+ chart('Task velocity error','mm/s',[f('eta_t_mm_s','ηₜ'),f('eta_n_mm_s','ηₙ',1,true)]);
+ note=`<strong>${runs[run]} · Nominal face.</strong> The sweep RMS of eₜ is ${fmt(d.sweep_et_mm)} mm. In the hold, δ = 225 mm splits into ${fmt(h.n_actual_mm)} mm of advance and ${fmt(h.n_spring_mm)} mm of deflection. After closing a 40 mm gap the drum compresses the face by ${fmt(h.compression_mm)} mm. Positive normal travel is inward. The signed error to the nominal point uses the outward normal.`;
+ }
+ if(tab===8){
+ const f=(k,n,c,d)=>line('res_'+run,k,n,c,d),d=db.diagnostics[run],h=d.hold_mean;
+ if(diagnostic==='normal'){
+ chart('Projected model and hydraulic terms','N',[f('model_x_N1','Model'),f('filter_x_N1','Filter',1,true),f('servo_x_N1','Servo',2)],{digits:5});
+ chart('Normal projection','N',[f('null_x_N1','Null space',5,true),f('delta_x_N1','nᵀΔₓ'),f('rn_N','rₙ',1)]);
+ chart('Tangential coupling','N',[f('tangential_inertia_N','Inertia'),f('tangential_damping_N','Damping',1,true)]);
+ chart('Normal dynamic terms','N',[f('normal_inertia_N','−mₙ dηₙ/dt'),f('normal_damping_N','−dₙ ηₙ',1,true)]);
+ chart('Measured and reconstructed imbalance','N',[f('balance_N','kₙeₙ − fₙ'),f('rebuilt_N','Reconstructed',1,true)],{digits:3});
+ chart('Closure defect','N',[f('defect_N','Normal',3),f('tangent_defect_N','Tangential',0,true)],{digits:5});
+ }else{
+ chart('Joint torque residual','N·m',[f('model_Nm_norm','Model'),f('hydraulic_Nm_norm','Hydraulic',1,true),f('delta_Nm_norm','Total',2)],{digits:5});
+ chart('Hydraulic torque terms','N·m',[f('filter_Nm_norm','Filter'),f('servo_Nm_norm','Servo',2,true)]);
+ chart('Tangential projection','N',[f('model_x_N2','Model'),f('filter_x_N2','Filter',1,true),f('servo_x_N2','Servo',2)],{digits:5});
+ chart('Tangential task residual','N',[f('null_x_N2','Null space',5,true),f('delta_x_N2','tᵀΔₓ')]);
+ chart('Online update norm','scaled units/s',[f('online_rate_norm','‖ΓYᵀs‖')],{digits:8});
+ chart('Stored-record update norm','scaled units/s',[f('history_rate_norm','‖Γαr‖',1)],{digits:7});
+ }
+ note=`<strong>Signed sums before norms.</strong> Δₓ = J̄ᵀ(Yᵣθ̃ + Hᵀz<sub>f</sub> + Hᵀzₕ) − Aₓs₀. The normal residual adds tangential inertia and damping to nᵀΔₓ. Reconstructing bₙ adds the normal dynamic terms. The resulting defect RMS is ${fmt(d.all_rms.defect_N,4)} N over 7999 forward differences. This diagnostic uses simulated inertias. `;
+ const parts=['model_x_N','filter_x_N','servo_x_N','null_x_N','delta_x_N','tangential_inertia_N','tangential_damping_N','rn_N','balance_N','defect_N'];
+ table('Normal channel  ·  All entries in N',['Term','Full RMS','Sweep RMS','Hold RMS','Signed hold mean'],parts.map((k,i)=>[['Model','Filter','Servo','Null space','nᵀΔₓ','Tangential inertia','Tangential damping','rₙ','bₙ','Closure defect'][i],...[d.all_rms[k],d.sweep_rms[k],d.hold_rms[k],h[k]].map(precision)]));
+ }
+ if(tab===9){
+ const f=(k,n,c,d)=>line('long',k,n,c,d),shade=[8250,12250];
+ $('grid').className='grid over';$('grid').innerHTML=scene.replace('Arm assembly','Descending pass');
+ if(zoom==='full'){
+ chart('Inclination from vertical','deg',[f('heading_deg','Angle',1)],{shade});chart('Planned speed','mm/s',[f('speed_mm_s','Speed')],{shade});
+ chart('Normal contact force','N',[f('fn_N','Wall')],{shade});chart('Tangential error','mm',[f('et_mm','eₜ',2)],{shade});
+ }else{
+ chart('Horizontal and vertical velocity','mm/s',[f('vx_mm_s','x'),f('vz_mm_s','z',1,true)],{shade});chart('Planned acceleration','mm/s²',[f('ax_mm_s2','x'),f('az_mm_s2','z',1,true)],{shade});
+ chart('Normal load after approach','N',[f('fn_N','Wall')],{shade,start:3500,local:true,digits:2});chart('Normal advance','mm',[f('delta_mm','Virtual',1,true),f('advance_mm','Actual'),f('n_deflection_mm','Deflection',2)],{shade});
+ }
+ note='<strong>Engineering extension · Descending path.</strong> The center travels 400 mm down a vertical wall, 400 mm through a smooth change of direction, then 400 mm along a lower slope leaning 20° toward the machine. Both joins match position, velocity and acceleration. The controller adds a rotating frame, null-space posture regulation and hydraulic feedforward. Shading identifies the blend.  &nbsp; <a href="path.mp4" download>17 s clip ↓</a>';
+ const d=db.longmeta.phases;table('Measured loads along the planned path',['Phase','Start (s)','End (s)','Min force (N)','Max force (N)','Tangential RMS (mm)'],['vertical','transition','slope','sweep','hold'].map((k,i)=>[['Upper wall','Blend','Lower incline','Entire sweep','Final hold'][i],...[d[k].start_s,d[k].stop_s,d[k].force_min_N,d[k].force_max_N,d[k].et_rms_mm].map(v=>fmt(v))]));
+ }
+ if(tab===10)note=modelPanel();
+ if(tab===11)note=filmPanel();
+ return note;
+}
+
+const names=['Basic simulation','Reference','Impact','Learning','Hydraulics','Particle test','Free space','Tracking','Residuals','Long path','Linear parameterization','Film'];
+const titles=['Arm motion and contact force','Offset bounds and the barrier state','The first 100 ms of hard contact','What does the unloaded record add?','From valve command to joint torque','Material removal under load','Free-space identification and motion','Tangential and normal position tracking','Closed-loop residuals and their components','Upper vertical wall to lower incline','From physical coefficients to base parameters','Hydraulic cleaning in motion'];
+const intros=['Articulated 3D assembly and synchronized control signals over one 8 s replay.','Eqs. (17)–(19) and (63)–(66)  ·  Compare the full admissible interval with the selected subinterval.','The traces share a contact origin. Absolute onset times differ between runs.','Matched nominal estimates  ·  Same online term  ·  Only the stored-record gain changes.','Eqs. (29)–(32)  ·  The first four panels follow one actuator. The last two summarize the arm.','3D replay · Nominal face, 2.4 N break force, 5.3 rad/s. The plots include two additional 5.2 N comparisons.','12 s record · 120 cumulative fits · Separate validation motion · Choose a joint and any of 17 base coordinates.','Design B · Nominal face · Virtual equilibrium, actual center and signed errors.','Eqs. (28), (29), (52) and (54) · Reconstructed from joint states and delivered cylinder forces.','1.20 m downward sweep · 400 mm vertical, 400 mm smooth transition, 400 mm inclined at 20° from vertical.','Eqs. (2)–(3) · Three active joints · Five moving bodies · Thirty physical coefficients · Seventeen base coordinates.','Select a chapter or play the full presentation. The original 3D meshes follow the AGX joint records.'];
+const faceMap={S:'Soft',N:'Nominal',H:'Hard'},faces=Object.keys(faceMap),art=['','fig12_reference','fig13_impact','fig14_learning','fig16_hydraulics','s2_particles','fig11_free','fig15_tracking','fig17_residuals','s1_long_path','',''];
+// Display labels shared by the offline viewer and the live monitor. Keep units and pin IDs.
+const rigZh = {
+  'Particle test':'颗粒测试','Material detail':'颗粒特写','Cleared':'已清除','Broken bonds':'断裂黏结数',
+  'Particle reaction':'颗粒反力','Combined load':'合成法向力',
+  'Select Material detail to inspect the 120 particles and the counting plane.':'选择“颗粒特写”观察 120 个颗粒的运动和计数面。',
+  'Muted particles are behind the roller. The dashed line marks the counting plane.':'暗色颗粒位于滚刷后方，虚线标示计数面。',
+  'NOMINAL WALL / 2.4 N / 120 PARTICLES':'标称墙面　/　2.4 N　/　120 个颗粒',
+  'Arm assembly':'机械臂总成','Descending pass':'沿壁下行','Assembly':'总成',
+  'J1 · Boom':'J1 · 动臂','J2 · Arm':'J2 · 斗杆','J3 · Brush':'J3 · 滚刷',
+  'Enlarge':'放大','Compact':'收起','Side':'侧视','Pins':'销轴','Drag to rotate':'拖动旋转视角',
+  'Three articulated links, hydraulic cylinders and wall':'三段铰接连杆、液压缸与墙面',
+  'Upper vertical wall → smooth bend → lower incline. The two markers bound the bend.':'上部竖直墙面 → 平滑过渡段 → 下部斜面。两个标记点分别表示过渡段的起点和终点。',
+  'The highlighted strip marks the sweep. Select a joint to inspect its cylinder pins.':'高亮区域表示清扫行程。选择关节可查看对应液压缸的两端销轴。',
+  'UPPER WALL / BLEND / 20° INCLINE':'上部竖直墙面　/　平滑过渡　/　20° 斜面',
+  'VERTICAL WALL / STRAIGHT SWEEP':'竖直墙面　/　直线清扫',
+  'Fixed base ↔ boom':'固定底座 ↔ 动臂','Boom ↔ outer arm':'动臂 ↔ 外斗杆','Inner arm ↔ brush linkage':'内斗杆 ↔ 滚刷连杆',
+  'Path station':'路径弧长','Inclination':'倾角','Wall reaction':'墙面反力','Tangential error':'切向误差',
+  'Signed gap':'有符号间隙','Offset δ':'偏置量 δ','Travel error':'行程误差',
+  'Joint angle':'关节角','Pin distance':'销轴中心距','Signed moment arm':'有符号力臂','Hydraulic torque':'液压驱动力矩'
+};
+function translateRigText(text) {
+  const key = text.trim().replace(/\s+/g,' ');
+  if (Object.hasOwn(rigZh,key)) return rigZh[key];
+  const pair = key.match(/^(C[123]) (.+)$/);
+  if (pair && rigZh[pair[2]]) return pair[1]+'　'+rigZh[pair[2]];
+  return key.replace(/^A = barrel pin, B = rod pin\. Axial force (.+) N\.$/,'A 为缸筒端销轴，B 为活塞杆端销轴。轴向力为 $1 N。');
+}
+
+// The renderer replaces the statistics as its last step, including on drag and focus changes.
+// Observe just that element's immediate children, never the SVG or the animated canvases.
+let rigLabelObserver;
+function observeRigLanguage(enabled) {
+  rigLabelObserver?.disconnect();
+  const numbers=document.getElementById('numbers');
+  if (!numbers) return;
+  const refresh=()=>{
+    if (!enabled()) return;
+    document.querySelectorAll('#numbers span,#rigInfo,#largeRig,#rigLive').forEach(el=>{
+      const text=translateRigText(el.textContent);
+      if (el.textContent!==text) el.textContent=text;
+    });
+  };
+  rigLabelObserver=new MutationObserver(refresh);
+  rigLabelObserver.observe(numbers,{childList:true});
+  refresh();
+}
+
+// UI only. The route, recorded values, CSV headers and saved figure files stay language-independent.
+const languageKey='agx-cleaning-v1-language';
+let chinese=true;
+try { chinese=localStorage.getItem(languageKey)!=='en' } catch { /* file: storage may be disabled */ }
+const zhNames=['基础仿真','虚拟参考','接触冲击','复合学习','液压系统','颗粒测试','自由空间','位置跟踪','闭环残差','长路径','线性参数化','演示影片'];
+const zhTitles=[
+ '机械臂运动与接触力','偏置边界与障碍函数状态','硬质墙面接触后的前 100 ms','空载记录对辨识有何帮助？',
+ '从阀控指令到关节力矩','负载作用下的物料清除','自由空间参数辨识与运动跟踪','切向与法向位置跟踪',
+ '闭环残差及各分量','从上部竖直墙面到下部斜面','从物理系数到动力学基参数','液压清扫过程演示'
+];
+const zhIntros=[
+ '回放 8 s 清扫行程，同步展示三维铰接机构及控制信号。',
+ '式 (17)–(19) 和 (63)–(66) · 比较完整可行区间与选定子区间。',
+ '各曲线以首次接触为时间零点。各次仿真的实际接触时刻不同。',
+ '两组采用相同的标称初值和在线更新项，仅改变历史数据项的增益。',
+ '式 (29)–(32) · 前四幅图展示所选液压缸，最后两幅图展示机械臂整体响应。',
+ '三维回放采用标称墙面、2.4 N 断裂阈值和 5.3 rad/s 滚刷转速。曲线另列两组 5.2 N 对照。',
+ '12 s 记录 · 120 次累积拟合 · 独立轨迹验证 · 可选择关节及 17 个基参数中的任意一个。',
+ '方案 B · 标称墙面 · 比较虚拟平衡点、滚刷实际中心位置及有符号误差。',
+ '式 (28)、(29)、(52) 和 (54) · 根据关节状态与液压缸实际输出力重构。',
+ '沿壁向下清扫 1.20 m。先沿竖直墙面下行 400 mm，经 400 mm 平滑过渡，再沿与竖直方向成 20° 的斜面清扫 400 mm。',
+ '式 (2)–(3) · 3 个主动关节 · 5 个运动刚体 · 30 个物理系数 · 17 个基参数。',
+ '可选择章节或播放完整影片。影片采用原始网格，运动由 AGX 关节记录驱动。'
+];
+const zh={
+ 'Hydraulic cleaning 1.0':'液压清扫仿真 1.0','Simulation cases':'仿真算例',
+ 'Straight wall':'直墙接触','Wall to incline':'竖墙接斜坡','Bonded layer':'黏附清除',
+ '▶ Case clip':'▶ 算例短片','Back to simulation':'返回仿真','Download clip ↓':'下载短片 ↓',
+ 'Particle contact':'颗粒接触','First break':'首次断裂','First clearance':'首次清除','Fall':'脱落',
+ 'Simulation clips':'算例短片','Full presentation':'完整影片','Ready':'准备就绪',
+ 'Video charts':'短片与曲线','Analysis modules':'分析模块','Replay time':'回放时间','Playback speed':'回放速度',
+ 'Hover or tap a plot to move all cursors. Use the slider’s arrow keys for individual samples.':'悬停或点击曲线图，同步移动所有时间游标。选中进度条后可用方向键逐点查看。',
+ 'Export plotted data ↓':'导出曲线数据 ↓','Signal definitions, workflow and data provenance':'信号定义、分析流程与数据来源',
+ 'Design':'方案','Face':'墙面','A · Eq. (63)':'A · 式 (63)','B · Selected':'B · 选定区间',
+ 'Soft':'软质','Nominal':'标称','Hard':'硬质','Cylinder':'液压缸','Joint':'关节','Coordinate':'基参数',
+ 'Boom':'动臂','Arm':'斗杆','Brush':'滚刷','C1 · Boom':'C1 · 动臂','C2 · Arm':'C2 · 斗杆','C3 · Brush':'C3 · 滚刷',
+ 'Run':'工况','Regularized fit':'正则化拟合','Composite · nominal start':'复合学习 · 标称初值','Online · nominal start':'在线学习 · 标称初值',
+ 'Terms':'分量','Normal force balance':'法向力平衡','Joint, tangent and learning':'关节、切向与学习项',
+ 'Signals':'信号','Overview':'概览','Join details':'衔接细节','▶ Watch descent':'▶ 播放下行片段',
+ 'Start':'开始','Load':'加载','Contact':'接触','Sweep':'清扫','Hold':'保持','Last':'末帧','Onset':'初始接触','Rank 17':'秩达 17','Final fit':'最终拟合',
+ 'Vertical':'竖直段','First join':'第一衔接点','Mid-bend':'过渡段中点','Lower slope':'下部斜面',
+ 'Initial state':'初始状态','Normal approach':'法向接近','Tangential sweep':'切向清扫','Settling':'趋于稳定','Hold measurement':'保持段测量',
+ 'Relative to first contact · 1 N threshold':'相对首次接触的时间 · 接触阈值 1 N',
+ 'Vertical descent':'沿竖直墙面下行','Smooth transition':'平滑过渡','Lower incline':'下部斜面',
+ 'Controller signal path':'控制器信号流向','Stroke plan':'行程规划','Virtual reference':'虚拟参考','Mechanical law':'机械控制律','Hydraulic drive':'液压驱动','Robot & face':'机械臂与墙面',
+ '↶ Feedback to controller q, v, Fₕ · Wall force is logged for evaluation.':'↶ 反馈至控制器的信号为 q、v、Fₕ。记录墙面反力用于评估。',
+ 'Choose a block to inspect its signals below.':'选择上方模块，在下方查看对应信号。',
+ 'Time (s)':'时间 (s)','Time from first contact (ms)':'首次接触后的时间 (ms)','Equilibrium':'平衡力','Hold limit':'保持段限值',
+ 'fraction':'比例','ratio':'比值','dimensionless':'无量纲','scaled units':'缩放单位','scaled units/s':'缩放单位/s','unit scale':'归一化','count':'个数',
+ 'Normal contact force':'法向接触力','Wall':'墙面反力','Spring':'弹簧力','Tangential travel':'切向行程','Actual':'实际值','Plan':'规划值',
+ 'Planned sweep speed':'规划清扫速度','Loading schedule':'加载进度','Lower':'下界','Upper':'上界','Normalized displacement':'归一化位移',
+ 'Torque command and response':'力矩指令与响应','Joint tracking error':'关节跟踪误差','‖s‖ · reconstructed':'‖s‖ · 重构值',
+ 'Cylinder force norms':'液压缸力范数','Command':'指令值','Transmitted torque error':'传递力矩误差',
+ 'Moving offset interval':'时变偏置区间','Normalized offset and barrier':'归一化偏置与障碍函数','Offset adjustment':'偏置调整量','Nearest bound':'距最近边界的裕量','Face reactions':'墙面反力',
+ 'Table I · Hold means and equilibrium predictions':'表 I · 保持段均值与平衡力预测值',
+ 'A predicted (N)':'A 预测值 (N)','A hold (N)':'A 保持均值 (N)','B predicted (N)':'B 预测值 (N)','B hold (N)':'B 保持均值 (N)',
+ 'Loading duration':'不同加载时长下的接触力','Barrier feedback at 2.75 s':'加载时长 2.75 s 下的障碍反馈','Enabled':'开启','Disabled':'关闭','Time-step sensitivity':'时间步长敏感性','Signed gap at 2.75 s':'加载时长 2.75 s 下的有符号间隙',
+ 'Hard face · Contact onset and peak windows':'硬质墙面 · 接触时刻及各时间窗内的峰值','Ramp / feedback':'加载时长 / 反馈','Step (ms)':'步长 (ms)','Onset (s)':'接触时刻 (s)',
+ 'First local peak (N)':'首个局部峰值 (N)','Time to peak (ms)':'达峰时间 (ms)','Max in 100 ms (N)':'前 100 ms 峰值 (N)','Full peak (N)':'全程峰值 (N)','Max 10 ms rise (kN/s)':'10 ms 最大上升速率 (kN/s)',
+ 'Online only':'仅在线学习','Composite':'复合学习','Relative record residual':'历史记录相对残差','Held-out torque RMS':'独立验证集力矩误差 RMS',
+ 'Scaled parameter error norm':'缩放后参数误差范数','Matched initialization · 120 unloaded training windows, 120 held-out windows':'相同初值 · 120 个空载训练窗口与 120 个独立验证窗口',
+ 'Update':'更新方式','Final validation RMS (N·m)':'最终验证误差 RMS (N·m)','Sweep RMS (mm)':'清扫段误差 RMS (mm)','Final parameter error':'最终参数误差','Hold mean (N)':'保持段均值 (N)',
+ 'Axial cylinder force':'液压缸轴向力','Filtered':'滤波值','Chamber pressures':'双腔压力','Chamber A':'A 腔','Chamber B':'B 腔','Valve command':'阀控指令',
+ 'Cylinder tracking errors':'液压缸力跟踪误差','Filter':'滤波项','Servo':'伺服项','Delivered torque error':'输出力矩误差','Normal force imbalance':'法向不平衡力',
+ 'Nom. 2.4 N':'标称 2.4 N','Nom. 5.2 N':'标称 5.2 N','Hard 5.2 N':'硬质 5.2 N',
+ 'Particles cleared':'已清除颗粒数','Broken bonds':'断裂黏结数','Combined normal load':'合成法向载荷','Particle reaction along x':'颗粒反力的 x 分量',
+ 'Removal check · Coupled reactions':'清除效果与耦合反力','Break force (N)':'黏结断裂力 (N)','Cleared / 120':'已清除数 / 120','Mean combined load (N)':'平均合成载荷 (N)','Peak (N)':'峰值 (N)',
+ 'Recorded':'记录值','Joint position errors':'关节位置误差','Drum position errors':'滚刷中心位置误差','Norm':'范数','Selected base coordinate':'所选基参数','Truth':'真值','Parameter error norm':'参数误差范数','Validation':'验证误差',
+ 'All 17 estimates ↓':'全部 17 个参数估计值 ↓','Free motion · Tracking and record quality':'自由空间运动 · 跟踪误差与记录质量',
+ 'Drum RMS':'滚刷中心误差 RMS','First numerical rank 17':'数值秩首次达到 17 的时刻','Final condition number':'最终条件数',
+ 'Tangential position':'切向位置','Planned':'规划值','Tangential position error':'切向位置误差','Normal advance toward the face':'朝向墙面的法向进给量',
+ 'Virtual δ':'虚拟值 δ','Deflection':'弹簧变形量','Clearance and compression':'间隙与压缩量','Gap':'间隙','Indentation':'压入量','Normal tracking errors':'法向跟踪误差','To virtual point':'相对虚拟点','To nominal point':'相对标称点','Task velocity error':'任务空间速度误差',
+ 'Projected model and hydraulic terms':'模型项与液压项的投影','Normal projection':'法向投影','Null space':'零空间项','Tangential coupling':'切向耦合项','Inertia':'惯性项','Damping':'阻尼项','Normal dynamic terms':'法向动力学项',
+ 'Measured and reconstructed imbalance':'实测与重构的法向不平衡力','Reconstructed':'重构值','Closure defect':'闭合误差','Normal':'法向','Tangential':'切向',
+ 'Joint torque residual':'关节力矩残差','Hydraulic':'液压项','Total':'合计','Hydraulic torque terms':'液压力矩分量','Tangential projection':'切向投影','Tangential task residual':'切向任务残差',
+ 'Online update norm':'在线更新项范数','Stored-record update norm':'历史数据更新项范数','Nominal signed contributions ↓':'标称工况各有符号分量 ↓',
+ 'Normal channel · All entries in N':'法向通道 · 单位均为 N','Term':'分量','Full RMS':'全程 RMS','Sweep RMS':'清扫段 RMS','Hold RMS':'保持段 RMS','Signed hold mean':'保持段有符号均值','Tangential inertia':'切向惯性项','Tangential damping':'切向阻尼项',
+ 'Inclination from vertical':'相对竖直方向的倾角','Angle':'倾角','Planned speed':'规划速度','Speed':'速度','Horizontal and vertical velocity':'水平与竖直速度','Planned acceleration':'规划加速度',
+ 'Normal load after approach':'接近阶段结束后的法向载荷','Normal advance':'法向进给量','Virtual':'虚拟值',
+ 'Full record ↓':'完整记录 ↓','17 s clip ↓':'17 s 下行片段 ↓','Wall profile ↓':'墙面轮廓 ↓',
+ 'Measured loads along the planned path':'沿规划路径各阶段的实测载荷','Phase':'阶段','Start (s)':'开始 (s)','End (s)':'结束 (s)','Min force (N)':'最小力 (N)','Max force (N)':'最大力 (N)','Tangential RMS (mm)':'切向误差 RMS (mm)',
+ 'Upper wall':'上部竖直墙面','Blend':'过渡段','Entire sweep':'整个清扫段','Final hold':'末端保持段',
+ 'Physical coordinates':'物理参数','The locked links form three rigid segments. Each has ten coefficients about its active joint origin O.':'锁定部分关节后得到三个刚体段。每段以其主动关节原点 O 为基准，包含十个惯性参数。',
+ 'Mass m is in kilograms. The first moment h = mc sets the gravitational moment. I':'质量 m 的单位为 kg。质量一阶矩 h = mc 决定重力矩。I',
+ 'is the symmetric inertia tensor about the joint origin.':'是相对于关节原点的对称惯性张量。',
+ 'The simulation masses of the boom, combined arm and brush assembly are 2.350, 5.500 and 3.305 kg.':'动臂、组合斗杆和滚刷总成的仿真质量分别为 2.350、5.500 和 3.305 kg。',
+ 'Euler–Lagrange model':'欧拉–拉格朗日模型','For fixed motion, each coefficient multiplies one torque column. The regressor is linear in the inertial parameters.':'给定运动轨迹后，每个参数对应一个力矩列向量，关节力矩可表示为惯性参数的线性组合。',
+ 'P has 17 orthonormal rows and S stores their positive singular values. The basis depends on the locked geometry. The chamber and valve parameters remain separate.':'P 含 17 个标准正交行向量，S 存放相应的正奇异值。基参数取决于关节锁定后的几何构型。液压腔和阀的参数单独建模。',
+ 'Coordinate θ':'基参数 θ','· largest signed contributions':'· 绝对值最大的有符号贡献项','Each bar is one term of (SP)ⱼₖ πₖ, evaluated with the simulated coefficients. The table below includes all 30 terms.':'每根横条表示按仿真参数计算的一项 (SP)ⱼₖ πₖ。下表列出全部 30 项。',
+ 'Numerical check · θ':'数值核验 · θ','The regularized estimate uses the unloaded record and the nominal prior. The simulated truth is reserved for evaluation.':'正则化估计采用空载记录和标称先验。仿真真值仅用于评估。',
+ 'Coordinates':'坐标','Fit':'拟合值','Unscaled least-squares value':'未缩放的最小二乘估计值','· Scale':'· 缩放系数',
+ 'All physical coefficients and the selected row of the transformation':'完整物理参数及变换矩阵的选定行','Segment / term':'刚体段 / 参数','SI unit':'SI 单位','Simulation':'仿真值','Contribution':'贡献量',
+ '17 × 30 map ↓':'17 × 30 变换矩阵 ↓','Physical coefficients ↓':'物理参数 ↓','Base coordinates ↓':'基参数 ↓',
+ 'Chapter selection':'影片章节','Free-space motion':'自由空间运动','Approach':'接近墙面','Contact detail':'接触特写','Cylinder detail':'液压缸特写',
+ 'Upper vertical wall':'上部竖直墙面','Turning normal':'法向旋转','Material removal':'物料清除','Full film ↓':'完整影片 ↓','Descent only ↓':'长路径下行片段 ↓'
+};
+for (const [en,cn] of [[names,zhNames],[titles,zhTitles],[intros,zhIntros]]) {
+  en.forEach((text,i)=>zh[text.replace(/\s+/g,' ')]=cn[i]);
+}
+// Translate fragments on either side of formulas, anchors and live numeric readouts.
+const details=document.querySelector('footer details');
+if(new URLSearchParams(location.search).get('lang')==='en')chinese=false;
+const footerZh=[
+ '回放采用简化显示网格、3 条 URDF 关节轴、2 个锁定关节，以及根据耳板孔位估计的 6 个局部销轴中心。车架、驾驶室、车轮和前装载机构取自 backhoe_loader_3，在仿真中保持静止。车辆外观、销轴端盖和滚刷端板仅用于显示。J1、J2、J3 分别对应动臂、斗杆和滚刷连杆。A、B 分别为缸筒端和活塞杆端的销轴中心。中心距单位为 mm。有符号力臂 H = dL/dq 由所示销轴几何关系计算，驱动力矩为 H 与记录的轴向力之积。拖动可旋转视角，点击“侧视”可查看正投影视图。此处回放已保存的采样数据，不重新计算接触。',
+ '全行程使用正则化估计初值。复合学习模块的两组对照均从标称值开始。墙面模型为 fₙ = max(0, −kₑg)，负间隙表示压缩。偏置量 δ 是虚拟弹簧的设定值。图 12 中 ξ = (δ − c)/r，B(ξ) = 2 atanh(ξ)。由关节和任务空间记录重构机械跟踪误差 s = v − vᵣ。压力单位为 MPa，力误差满足 zᶠ = Fᶠ − Fᶜ、zʰ = Fʰ − Fᶠ。',
+ '8 s 直线行程的保持段统计区间为 [7.5, 8) s，清扫段为 [2, 7) s。冲击计时从每组首次满足 fₙ ≥ 1 N 的采样点开始。末帧为最后一个采样点。曲线采用抽样插值，导出 CSV 为抽样展示值，汇总指标按原始双精度数据计算。时间点位于两个样本中间时显示较早的样本。'
+];
+details.querySelectorAll('p').forEach((p,i)=>{ if(i<footerZh.length)zh[p.textContent]=footerZh[i] });
+zh['Inputs and identifiers are listed in']='输入文件及标识符见';
+zh['. All interactive traces are embedded in this file. Keep adjacent folders for the linked plots and source data.']='。所有交互曲线均已嵌入此文件。请保留相邻文件夹，以便打开图表和源数据。';
+
+function zhText(text) {
+  const k=text.trim().replace(/\s+/g,' ');
+  if(Object.hasOwn(zh,k)) return zh[k];
+  if(k.endsWith(' · log scale')) return zhText(k.slice(0,-12))+' · 对数尺度';
+  if(k.startsWith('Joint ')) return k.replace(/^Joint (\d+) position$/,'关节 $1 位置').replace(/^Joint (\d+)/,'关节 $1');
+  if(k.startsWith('Fit θ')) return k.replace('Fit θ','估计值 θ');
+  if(k.startsWith('See θ')) return k.replace(/^See θ (\d+) during identification →$/,'查看 θ $1 的辨识过程 →');
+  if(k.startsWith('Fig. ')) return k.replace(/^Fig. (\w+) · Vector PDF ↗$/,'图 $1 · 矢量 PDF ↗');
+  if(/^\d/.test(k)) return k.replace(' s / off',' s / 关').replace(' s / on',' s / 开').replace(' / 120 windows · rank ',' / 120 个窗口 · 秩 ');
+  if(/^(Boom|Arm|Brush)\./.test(k)) return k.replace(/^\w+/,name=>zh[name]);
+  return translateRigText(text);
+}
+function tr(text) { return chinese ? zhText(text) : text }
+
+
+// Generate the prose from the same records and rounded values as the English reading.
+function zhAnalysis(){
+  const r=meta(key()),surface=zh[faceMap[face]],d=db.diagnostics[run];
+  switch(tab){
+  case 0:
+    return '<strong>'+surface+'墙面 · 方案 '+design+'。</strong> 设定间隙为 '+r.g0_mm+' mm，墙面刚度为 '+r.ke_N_mm+' N/mm。保持段平均接触力为 <strong>'+fmt(r.hold_N,1)+' N</strong>，预测平衡力为 '+fmt(r.target_N,1)+' N。接触力图及行程图的阴影分别表示保持段与指令清扫段。机械控制律使用空载历史记录。“复合学习”模块比较以相同标称值初始化的两种更新方式。';
+  case 1:
+    return '<strong>方案 '+design+'。</strong> '+(design==='A'?'当刚度为 7.5 N/mm 时，由式 (63) 得到完整区间 (100, 170) mm。':'当刚度为 5.5 N/mm 时，选定区间 (210, 240) mm 位于完整区间 (100, 242.73) mm 内。')+surface+'墙面工况的最小边界裕量为 '+fmt(r.margin_mm)+' mm，|ξ| 最大值为 '+fmt(r.xi_max,3)+'。偏置约束在采样点上核验。1500 N 的力限值适用于保持段。';
+  case 2:
+    return '<strong>延长加载时间是降低接触初期峰值的主要因素。</strong> 快、慢加载下的首个局部峰值分别为 915.9 N（10 ms）和 83.0 N（9 ms）。快速加载在 99 ms 达到前 100 ms 内的最大值。固定加载时长为 2.75 s 时，启用与关闭障碍反馈的峰值相差 0.38 N。时间步长减半后，启用反馈时的峰值变化 1.22 N。现有记录不足以确认障碍反馈能独立降低冲击。5 ms 的阴影区间表示短暂卸载。';
+  case 3:
+    return '<strong>独立验证集的力矩误差 RMS 降低了 97.9%。</strong> 清扫段跟踪误差 RMS 降低了 59.2%，保持段平均接触力变化小于 1 N。仍有参数估计误差，无法据此断言精确辨识。阴影表示清扫段。两种方法采用相同的 17 维参数基和标称初值。';
+  case 4:
+    return '<strong>方案 '+design+' · '+surface+'墙面。</strong> 汇总三个液压缸后，滤波误差和伺服误差的 RMS 分别为 '+fmt(r.zf_rms_N)+' N 和 '+fmt(r.zh_rms_N)+' N。力矩误差 RMS 在整个回放期间为 '+fmt(r.wh_rms_Nm)+' N·m，在阴影标出的保持段为 '+fmt(r.wh_hold_Nm)+' N·m。图中曲线给出瞬时范数。保持段有符号不平衡力的均值为 '+fmt(r.hold_balance_N)+' N。';
+  case 5:
+    return '<strong>标称墙面上，清除数由 108 降至 96。</strong> 两次试验仅改变黏结断裂阈值。硬墙工况同时改变间隙与刚度，不能单独归因于黏结强度。颗粒断裂后，中心越过最底排下方 100 mm 处才计入清除数。接触反力在下一求解步反馈给滚刷。三维颗粒坐标按 10 ms 采样，显示时在相邻帧间插值。';
+  case 6:
+    return '<strong>数据采集与参数估计分开进行。</strong> 固定标称控制器跟踪 12 s 多正弦轨迹。每步仅使用已完成的 100 ms 数据窗口重新拟合。缩放后的参数误差从 17.82 降至 0.00450，其间有 48 次回升。独立验证轨迹未参与拟合。位置误差取自原始自由空间运动记录。';
+  case 7:{
+    const h=d.hold;
+    return '<strong>'+zh[runs[run]]+' · 标称墙面。</strong> 清扫段 eₜ 的 RMS 为 '+fmt(d.sweep_et_mm)+' mm。保持段内，δ = 225 mm 可分解为 '+fmt(h.n_actual_mm)+' mm 的实际进给量和 '+fmt(h.n_spring_mm)+' mm 的弹簧变形量。滚刷消除 40 mm 间隙后将墙面压入 '+fmt(h.compression_mm)+' mm。法向行程以向内为正，相对标称点的有符号误差采用外法向。';
+  }
+  case 8:
+    return '<strong>先按符号求和，再取范数。</strong> Δₓ = J̄ᵀ(Yᵣθ̃ + Hᵀz<sub>f</sub> + Hᵀzₕ) − Aₓs₀。在 nᵀΔₓ 上加切向惯性项和阻尼项得到法向残差，再加法向动力学项重构 bₙ。对 7999 个前向差分样本计算得闭合误差 RMS 为 '+fmt(d.all_rms.defect_N,4)+' N。此项诊断采用仿真惯性参数。';
+  case 9:
+    return '<strong>工程扩展 · 沿壁下行。</strong> 滚刷中心先沿上部竖直墙面向下移动 400 mm，经 400 mm 平滑过渡，再沿向机械臂一侧倾斜 20° 的下部斜面移动 400 mm。两处衔接点的位置、速度和加速度均连续。控制器加入旋转坐标系、零空间姿态调节及液压前馈。阴影标出过渡段。';
+  case 10:
+    return '<strong>每个基参数由多个物理参数组合而成。</strong> 选择 θ 17 可观察弱激励方向对无正则化估计的影响。在 80 个记录姿态上，两种参数化方式计算出的力矩差最大为 1.99 × 10⁻¹³ N·m。该结果验证了矩阵分解的一致性，无法据此判断单个质量参数的辨识精度。';
+  case 11:
+    return '<strong>影片时长 43 s · 1600 × 900 · 25 帧/s。</strong> 影片采用原始机械臂网格和保存的 AGX 关节位置。仪表显示、固定底座及滚刷标记为渲染细节。长路径清扫与颗粒清除是两组独立工况。画面角落的仿真时钟显示各自工况下的时间。';
+  }
+}
+
+let englishInsight='';
+const sourceLabels=new WeakMap();
+function localizePanel(){
+  const start=englishInsight.indexOf('<a ');
+  $('insight').innerHTML=chinese?zhAnalysis()+(start===-1?'':' '+englishInsight.slice(start)):englishInsight;
+  // Preserve the original Text nodes, control handlers, selection, 3D camera and playing video.
+  for (const root of document.querySelectorAll('header,main')) {
+    const walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);
+    for (let n=walker.nextNode();n;n=walker.nextNode()){
+      if (!n.data.trim() || n.parentElement.closest('#language,#stage,#play,#numbers,#rigInfo,#rigLive,#largeRig,#arm,.formula')) continue;
+      const source=sourceLabels.get(n)||n.data;
+      if (!sourceLabels.has(n) && !/[a-z]/i.test(source)) continue;
+      const value=chinese?zhText(source):source;
+      if (chinese && value===source.trim().replace(/\s+/g,' ')) continue;
+      if(n.data!==value){
+        sourceLabels.set(n,source);
+        n.data=chinese?source.replace(source.trim(),value):source;
+      }
+    }
+  }
+  document.querySelectorAll('header [aria-label], main [aria-label]:not(.plot canvas)').forEach(el=>{
+    const en=sourceLabels.get(el)||el.getAttribute('aria-label');
+    sourceLabels.set(el,en);el.setAttribute('aria-label',tr(en));
+  });
+  plots.forEach((p,i)=>{
+    const el=$('plot'+i).querySelector('canvas');
+    el.setAttribute('aria-label',chinese?tr(p.title)+'（'+tr(p.unit)+'）':p.title+' in '+p.unit);
+  });
+}
+function updateLanguage(){
+  document.documentElement.lang=chinese?'zh-CN':'en';
+  document.title=chinese?'液压清扫仿真 1.0':'Hydraulic cleaning 1.0';
+  $('language').textContent=chinese?'English':'中文';
+  $('language').lang=chinese?'en':'zh-CN';
+  $('homeLink').href=chinese?'../index.html':'../index.html?lang=en';
+  $('mini').textContent=chinese?'短片与曲线':'Video charts';
+  syncVideoLink();
+}
+$('language').onclick=()=>{
+  chinese=!chinese;
+  try { localStorage.setItem(languageKey,chinese?'zh':'en') } catch { /* current session only */ }
+  updateLanguage();
+  localizePanel();
+  updatePlay();
+  plots.forEach(draw);
+  if(tab<10) seek(ms);
+};
+updateLanguage();
+
+const key=()=>design+face;
+function selectBox(text,id,dict,v){return `<label>${text}<select id="${id}">${Object.entries(dict).map(([k,l])=>`<option value="${k}" ${k===v?'selected':''}>${l}</option>`).join('')}</select></label>`}
+function line(id,k,name,c=0,dash=false){return {id,k,name,c:C[c],dash,v:vec(id,k),dt:meta(id).dt_ms}}
+// Offline orthographic renderer. All rigid bodies share the three URDF axes.
+// No network, WebGL driver or working-directory assumptions are required.
+const mech=(()=>{
+ const rig=db.rig,add=(a,b)=>a.map((x,i)=>x+b[i]),sub=(a,b)=>a.map((x,i)=>x-b[i]),mul=(a,k)=>a.map(x=>x*k),dot=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2],
+ cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]],len=a=>Math.hypot(...a),unit=a=>mul(a,1/len(a)),mv=(M,v)=>M.map(r=>dot(r,v)),transpose=M=>M[0].map((_,k)=>M.map(r=>r[k])),mm=(A,B)=>transpose(transpose(B).map(b=>mv(A,b))),world=(T,p)=>add(mv(T.R,p),T.t);
+ function spin([x,y,z],a){const c=Math.cos(a),d=1-c,s=Math.sin(a);return [[c+d*x*x,d*x*y-s*z,d*x*z+s*y],[d*y*x+s*z,c+d*y*y,d*y*z-s*x],[d*z*x-s*y,d*z*y+s*x,c+d*z*z]]}
+ function axial(a,b){const z=unit(sub(b,a)),x=unit(cross([0,1,0],z)),y=cross(z,x);return {R:transpose([x,y,z]),t:a}}
+ const home=()=>({R:[[1,0,0],[0,1,0],[0,0,1]],t:[0,0,0]});
+ function pose(q){
+   let T=home();const parts=[[rig.parts[0],T]],nodes=[],drives=[];
+   for(let i=0;i<3;i++){
+     const [o,u,a,b]=rig.joints[i],O=world(T,o),A=world(T,a),R=mm(T.R,spin(u,q[i]));
+     T={R,t:sub(O,mv(R,o))};const B=world(T,b);
+     nodes.push({O,A,B,angle:q[i],length:len(sub(B,A)),lever:dot(mv(R,u),cross(sub(B,O),unit(sub(B,A))))});
+     parts.push([rig.parts[i+1],T]);drives.push([rig.ram[i][0],axial(A,B)],[rig.ram[i][1],axial(B,A)]);
+   }
+   return {parts:parts.concat(drives),nodes,tip:world(T,rig.tip)};
+ }
+ function bytes(text){
+   const s=atob(text),buf=new Uint8Array(s.length);
+   for(let i=0;i<s.length;i++)buf[i]=s.charCodeAt(i);
+   return buf.buffer
+ }
+ // Expand indexed vehicle meshes only when they first enter the camera's view.
+ function triangles(piece){
+   if(typeof piece[1]==='string'){
+     const xyz=new Float32Array(bytes(piece[1]));
+     if(piece[2]){
+       const ids=new Uint16Array(bytes(piece[2])),v=new Float32Array(ids.length*3);
+       for(let i=0;i<ids.length;i++){
+         const j=3*ids[i];v[3*i]=xyz[j];v[3*i+1]=xyz[j+1];v[3*i+2]=xyz[j+2]
+       }
+       piece[1]=v;piece[2]=null
+     }else piece[1]=xyz
+   }
+   return piece[1]
+ }
+ let pixels,depth,layer,layerCtx,RGBA,fixedDepth,fixedColor,fixedView;
+ function raster(W,H,scale,V,aim,parts){
+   for(const [pieces,T] of parts){
+    const [a,b,c]=mm(V,T.R).map(x=>mul(x,scale)),off=add(mul(mv(V,sub(T.t,aim)),scale),[W*.5,H*.5,0]),ox=off[0],oy=off[1],oz=off[2];
+    for(const piece of pieces){
+     if(piece[3]){
+       const center=piece[3],extent=piece[4];
+       if(Math.abs(ox+dot(a,center)-W*.5)>W*.5+dot(a.map(Math.abs),extent)+1||
+          Math.abs(oy+dot(b,center)-H*.5)>H*.5+dot(b.map(Math.abs),extent)+1)continue;
+     }
+     const v=triangles(piece),[red,green,blue,spec]=piece[0];
+     for(let j=0;j<v.length;j+=9){
+       let x=v[j],y=v[j+1],z=v[j+2],ax=ox+a[0]*x+a[1]*y+a[2]*z,ay=oy+b[0]*x+b[1]*y+b[2]*z,az=oz+c[0]*x+c[1]*y+c[2]*z;
+       x=v[j+3];y=v[j+4];z=v[j+5];let bx=ox+a[0]*x+a[1]*y+a[2]*z,by=oy+b[0]*x+b[1]*y+b[2]*z,bz=oz+c[0]*x+c[1]*y+c[2]*z;
+       x=v[j+6];y=v[j+7];z=v[j+8];let cx=ox+a[0]*x+a[1]*y+a[2]*z,cy=oy+b[0]*x+b[1]*y+b[2]*z,cz=oz+c[0]*x+c[1]*y+c[2]*z;
+       const l=Math.max(0,Math.ceil(Math.min(ax,bx,cx))),r=Math.min(W-1,Math.floor(Math.max(ax,bx,cx))),t=Math.max(0,Math.ceil(Math.min(ay,by,cy))),d=Math.min(H-1,Math.floor(Math.max(ay,by,cy)));
+       if(r<l||d<t)continue;
+       bx-=ax;by-=ay;bz-=az;cx-=ax;cy-=ay;cz-=az;
+       const det=bx*cy-by*cx;if(Math.abs(det)<1e-7)continue;
+       let nx=by*cz-bz*cy,ny=bz*cx-bx*cz,nz=det,inv=Math.sign(det)/Math.sqrt(nx*nx+ny*ny+nz*nz);
+       nx*=inv;ny*=inv;nz*=inv;
+       const k=Math.max(0,-.43*nx-.67*ny+.60*nz),rim=(1-nz)**3,shine=Math.min(1,Math.max(0,2*nz*k-.6))**18*spec;
+       const f=.48+.65*k+.24*Math.max(0,.8*nx-.35*ny-.13*nz);
+       const col=0xff000000|(Math.min(255,blue*f+shine+rim*52+9)<<16)|(Math.min(255,green*f+shine+rim*31+4)<<8)|Math.min(255,red*f+shine+rim*8);
+       const up=cy/det,vp=-by/det;
+       for(let iy=t;iy<=d;iy++){
+         let u=((l-ax)*cy-(iy-ay)*cx)/det,w=((iy-ay)*bx-(l-ax)*by)/det,idx=iy*W+l;
+         for(let ix=l;ix<=r;ix++,u+=up,w+=vp,idx++){
+           if(u< -1e-6||w< -1e-6||u+w>1.000001)continue;
+           const zz=az+bz*u+cz*w;if(zz>depth[idx]){depth[idx]=zz;RGBA[idx]=col}
+         }
+       }
+     }
+    }
+   }
+ }
+ // Each sphere follows the corresponding AGX particle ID. In the material
+ // detail only, show muted silhouettes through the roller to expose the bed.
+ function paintGrains(W,H,scale,V,aim,tip){
+   const grain=meta('weak'),xyz=vec('weak','xyz'),stride=grain.particle_count*3;
+   const fi=ms/grain.particle_dt_ms,a=Math.floor(fi)*stride,w=fi-Math.floor(fi);
+   function sphere(p,radius,bright,dim,cutaway){
+     const [x,y,z]=mul(mv(V,sub(p,aim)),scale),cx=W*.5+x,cy=H*.5+y,r=scale*radius;
+     const l=Math.max(0,Math.ceil(cx-r)),t=Math.max(0,Math.ceil(cy-r));
+     const right=Math.min(W-1,Math.floor(cx+r)),bottom=Math.min(H-1,Math.floor(cy+r));
+     for(let iy=t;iy<=bottom;iy++)for(let ix=l;ix<=right;ix++){
+       const u=(ix-cx)/r,v=(iy-cy)/r,n2=1-u*u-v*v;if(n2<0)continue;
+       const n=Math.sqrt(n2),d=z+r*n,i=iy*W+ix,hidden=d<depth[i];
+       if(hidden&&!cutaway)continue;
+       const col=hidden?dim:bright,k=.57+.55*Math.max(0,-.36*u-.55*v+.72*n);
+       RGBA[i]=0xff000000|(Math.min(255,col[2]*k)<<16)|(Math.min(255,col[1]*k)<<8)|Math.min(255,col[0]*k);
+       if(!hidden)depth[i]=d
+     }
+   }
+   // The rotating AGX roller core is distinct from the steel support.
+   const angle=ms*.001*grain.omega;
+   for(let j=0;j<3;j++){
+     const u=angle+2*Math.PI*j/3;
+     sphere(add(tip,[.14*Math.cos(u),-.649,.14*Math.sin(u)]),.014,[81,234,204],null,false)
+   }
+   for(let j=0;j<stride;j+=3){
+     const p=[0,1,2].map(k=>xyz[a+j+k]+w*(xyz[a+j+k+stride]-xyz[a+j+k]));
+     sphere(p,grain.radius_m,[255,181,62],[175,123,70],focus===4)
+   }
+ }
+ function paint(ctx,W,H,scale,V,aim,parts,tip){
+   if(!pixels||pixels.width!==W||pixels.height!==H){
+     layer=document.createElement('canvas');layer.width=W;layer.height=H;layerCtx=layer.getContext('2d');
+     pixels=layerCtx.createImageData(W,H);depth=new Float32Array(W*H);RGBA=new Uint32Array(pixels.data.buffer);
+     fixedDepth=new Float32Array(W*H);fixedColor=new Uint32Array(W*H);fixedView=null
+   }
+   // Cache the parked machine in the arm camera, including depth for correct occlusion.
+   // No vehicle bounds enter the framing calculation, including in the joint close-ups.
+   const view=[scale,...V.flat(),...aim].join(',');
+   if(view!==fixedView){
+     depth.fill(-1e6);RGBA.fill(0);
+     raster(W,H,scale,V,aim,[[rig.vehicle,home()],parts[0]]);
+     fixedDepth.set(depth);fixedColor.set(RGBA);fixedView=view
+   }else{
+     depth.set(fixedDepth);RGBA.set(fixedColor)
+   }
+   raster(W,H,scale,V,aim,parts.slice(1));
+   if(tab===5)paintGrains(W,H,scale,V,aim,tip);
+   layerCtx.putImageData(pixels,0,0);ctx.drawImage(layer,0,0);
+ }
+ const titles=['Assembly','J1 · Boom','J2 · Arm','J3 · Brush'];
+ const pair=['','Fixed base ↔ boom','Boom ↔ outer arm','Inner arm ↔ brush linkage'];
+ let yaw=.235,pitch=.126,focus=0,expanded=false,show=true,drag,scaleBias=1;
+ let savedView;
+ function setFocus(next){
+   if(next===4&&focus!==4){savedView=[yaw,pitch];yaw=.92;pitch=.13}
+   if(next!==4&&focus===4)[yaw,pitch]=savedView;
+   focus=next;scaleBias=1
+ }
+ const scene='<section class="scene"><div class="heading"><h3>Arm assembly</h3><button id="largeRig">Enlarge</button></div><div id="rigTabs">'+titles.map((s,i)=>'<button data-focus="'+i+'">'+s+'</button>').join('')+'</div><div id="rigView"><canvas id="solid" aria-hidden="true"></canvas><svg id="arm" role="img" aria-label="Three articulated links, hydraulic cylinders and wall"></svg></div><div id="rigLive"></div><div class="viewModes"><button id="oblique">3D</button><button id="sideRig">Side</button><button id="labelsRig">Pins</button><small>Drag to rotate</small></div><p class="caption" id="rigInfo"></p><div class="numbers" id="numbers"></div></section>';
+ function mount(){
+   const view=$('rigView');
+   if(tab===5)$('labelsRig').insertAdjacentHTML('afterend','<button data-focus="4">Material detail</button>');
+   else if(focus===4)setFocus(0);
+   $('grid').classList.toggle('largeRig',expanded);
+   $('largeRig').onclick=()=>{expanded=!expanded;$('grid').classList.toggle('largeRig',expanded);plots.forEach(draw);seek(ms)};
+   const refresh=()=>render();
+   document.querySelectorAll('[data-focus]').forEach(el=>el.onclick=()=>{setFocus(+el.dataset.focus===4&&focus===4?0:+el.dataset.focus);refresh()});
+   $('labelsRig').onclick=()=>{show=!show;refresh()};
+   $('oblique').onclick=()=>{yaw=.235;pitch=.126;scaleBias=1;refresh()};
+   $('sideRig').onclick=()=>{yaw=pitch=0;scaleBias=1;refresh()};
+   view.onpointerdown=e=>{drag=[e.clientX,e.clientY,yaw,pitch];view.setPointerCapture(e.pointerId)};
+   view.onpointermove=e=>{if(!drag)return;yaw=clip(drag[2]+(e.clientX-drag[0])*.007,-.12,1.18);pitch=clip(drag[3]+(e.clientY-drag[1])*.006,-.26,.77);refresh()};
+   view.onpointerup=view.onpointercancel=view.onlostpointercapture=()=>drag=null;
+   view.ondblclick=()=>{$('oblique').click()};
+ }
+ function render(){
+   const isLong=tab===9,grains=tab===5,id=isLong?'long':grains?'weak':key(),read=k=>vec(id,k)[ms],q=[1,2,3].map(j=>read('q'+j)),body=pose(q);
+   const {nodes,tip}=body,el=$('solid'),w=el.clientWidth,h=el.clientHeight;if(!w||!h)return;
+   const D=Math.min(2.25,Math.max(1.35,Math.sqrt(1100000/(w*h)))),W=Math.round(w*D),H=Math.round(h*D);
+   if(el.width!==W||el.height!==H){el.width=W;el.height=H}
+   const ctx=el.getContext('2d'),s=Math.sin(yaw),c=Math.cos(yaw),u=Math.sin(pitch),v=Math.cos(pitch),V=[[c,s,0],[s*u,-c*u,-v],[s*v,-c*v,u]];
+   let aim=[isLong?-2.54:-2.44,0,1.61],k=Math.min((w-16)/(isLong?4.43:4.23),(h-20)/3.76);
+   if(focus===4){
+     aim=[read('wall')+.14,0,1.86];k=Math.min((w-20)/1.42,(h-15)/.91);
+   }else if(focus){
+     const {O,A,B}=nodes[focus-1],P=[O,A,B].map(p=>mv(V,p)),lo=P[0].map((x,i)=>Math.min(...P.map(a=>a[i]))),hi=P[0].map((x,i)=>Math.max(...P.map(a=>a[i])));
+     aim=mv(transpose(V),mul(add(lo,hi),.5));k=Math.min((w-32)/(hi[0]-lo[0]+.52),(h-40)/(hi[1]-lo[1]+.53));
+   }
+   k*=scaleBias;
+   const project=p=>{const a=mv(V,sub(p,aim));return [w/2+a[0]*k,h/2+a[1]*k]};
+   ctx.setTransform(D,0,0,D,0,0);const shade=ctx.createRadialGradient(w*.53,h*.39,2,w*.53,h*.43,w*.73);
+   shade.addColorStop(0,'#274459');shade.addColorStop(1,'#0b1928');ctx.fillStyle=shade;ctx.fillRect(0,0,w+1,h+1);
+   function stroke(pts,color,width=1,fill=false,dash=[]){
+     ctx.beginPath();pts.forEach(([x,y],i)=>i?ctx.lineTo(x,y):ctx.moveTo(x,y));ctx.lineWidth=width;ctx.setLineDash(dash);ctx.strokeStyle=color;
+     if(fill){ctx.closePath();ctx.fillStyle=fill;ctx.fill()}ctx.stroke()
+   }
+   if(pitch>.02)for(let j=-12;j<=4;j++){
+     stroke([[-6,j*.5,0],[2,j*.5,0]].map(project),'#335166',.55);
+     stroke([[j*.5,-5,0],[j*.5,4,0]].map(project),'#335166',.55)
+   }
+   const faceX=isLong?0:read('wall'),wall=(j,y)=>{let row=rig.wall[j+120];return project([isLong?row[1]:faceX,y,isLong?row[2]:2.628-j*.01])};
+   const ids=[];for(let j=-120;j<=330;j+=2)ids.push(j);
+   const edge=y=>ids.map(j=>wall(j,y)),surface=ids.filter(i=>i>=0&&i<=120);
+   if(yaw!==0){
+     stroke([...edge(-.90),...edge(.90).reverse()],'#48637a',1,'#203f55');
+     for(let j=-120;j<=330;j+=10)stroke([wall(j,-.90),wall(j,.90)],'#35596f',.65);
+     for(let y of [-.65,0,.65])stroke(edge(y),'#38647a',.8);
+   }
+   const edge0=edge(-.9),outer=edge0.map(([x,y])=>[x-8,y]);stroke([...edge0,...outer.reverse()],'#7893a8',.6,'#455e72');
+   stroke(edge0,'#9bbbbf',1.4);
+   if(isLong)stroke(surface.map(j=>wall(j,-.917)),'#60f3d4',2.6);
+   else stroke([1.86725,2.04255].map(z=>project([faceX,-.917,z])),'#60f3d4',2.6);
+   if(isLong&&!focus){
+    stroke(surface.map(j=>project([rig.wall[j+120][3],-.66,rig.wall[j+120][4]])),'#c5dfec',1.15,false,[3,3]);
+    for(const j of [40,80]){
+      let [x,y]=wall(j,-.917);ctx.beginPath();ctx.arc(x,y,3.2,0,Math.PI*2);ctx.fillStyle='#64efd2';ctx.fill()
+    }
+   }
+   const countingLine=grains?[-.62,.62].map(y=>project([faceX+.012,y,meta('weak').counting_z_m])):null;
+   if(grains&&focus!==4)stroke(countingLine,'#ffcf83',1.25,false,[4,3]);
+   ctx.setTransform(1,0,0,1,0,0);paint(ctx,W,H,k*D,V,aim,body.parts,tip);
+   if(grains&&focus===4){
+     ctx.setTransform(D,0,0,D,0,0);
+     stroke(countingLine,'#ffedb5',1.2,false,[5,4])
+   }
+   const svg=$('arm');svg.setAttribute('viewBox','0 0 '+w+' '+h);let marks='';
+   const poly=(pts,color,dash='')=>'<polyline points="'+pts.join(' ')+'" fill="none" stroke="'+color+'" stroke-width="1.1" stroke-dasharray="'+dash+'"/>';
+   function tag(P,s,dx,dy,col){
+      const [x,y]=project(P),tx=clip(x+dx,19,w-19),ty=clip(y+dy,18,h-28),width=s.length*6.6+11;
+      marks+=poly([[x,y],[tx,ty]],col)+'<circle cx="'+x+'" cy="'+y+'" r="3.4" stroke="'+col+'" stroke-width="1.4" fill="#142635"/><rect x="'+(tx-width/2)+'" y="'+(ty-9)+'" width="'+width+'" height="18" fill="#0a1929" stroke="'+col+'" stroke-width=".6" rx="3"/><text x="'+tx+'" y="'+(ty+3.7)+'" fill="'+col+'" font-family="Segoe UI" font-size="11" font-weight="600" text-anchor="middle">'+s+'</text>';
+   }
+   let info='';
+   if(!focus||focus===4){
+     if(show&&!focus)nodes.forEach(({O},i)=>tag(O,'J'+(i+1),[34,19,23][i],[-19,-33,26][i],'#ffe4a8'));
+     info=grains?(focus===4?'Muted particles are behind the roller. The dashed line marks the counting plane.':'Select Material detail to inspect the 120 particles and the counting plane.'):isLong?'Upper vertical wall → smooth bend → lower incline. The two markers bound the bend.':'The highlighted strip marks the sweep. Select a joint to inspect its cylinder pins.';
+   }else{
+     const {A,B,O,angle,length}=nodes[focus-1];
+     if(show){
+       marks+=poly([A,O,B,A].map(project),'#bae3ee','4 4');
+       tag(O,'J'+focus,focus===2?-28:32,24,'#ffdd94');tag(A,'A',focus===2?25:-27,focus===3?-22:18,'#65f0d7');tag(B,'B',focus===1?-26:20,-24,'#65f0d7')
+     }
+     info='A = barrel pin, B = rod pin. Axial force '+fmt(read('F'+focus),1)+' N.';
+   }
+   svg.innerHTML=marks+'<desc>'+q.join(' ')+'</desc>';
+   $('rigLive').textContent=focus&&focus!==4?'C'+focus+'   '+pair[focus]:(grains?'NOMINAL WALL   /   2.4 N   /   120 PARTICLES':isLong?'UPPER WALL   /   BLEND   /   20° INCLINE':'VERTICAL WALL   /   STRAIGHT SWEEP');
+   $('rigInfo').textContent=info;$('largeRig').textContent=expanded?'Compact':'Enlarge';
+   $('labelsRig').setAttribute('aria-pressed',show);$('sideRig').setAttribute('aria-pressed',yaw===0&&pitch===0);$('oblique').setAttribute('aria-pressed',yaw!==0||pitch!==0);
+   document.querySelectorAll('[data-focus]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.focus===focus));
+   const stats=grains?[['Cleared',read('cleared')+' / 120'],['Broken bonds',read('broken')+' / 120'],['Particle reaction',fmt(read('grainFx'),1)+' N'],['Combined load',fmt(read('normal_N'),1)+' N']]:isLong?[['Path station',fmt(read('station_mm'),0)+' mm'],['Inclination',fmt(read('heading_deg'),1)+'°'],['Wall reaction',fmt(read('fn_N'),1)+' N'],['Tangential error',fmt(read('et_mm'))+' mm']]:[['Wall reaction',fmt(read('fn_N'),1)+' N'],['Signed gap',fmt(read('gap_mm'))+' mm'],['Offset δ',fmt(read('delta_mm'),1)+' mm'],['Travel error',fmt(read('et_mm'))+' mm']];
+   if(focus&&focus!==4){
+     const n=nodes[focus-1],F=read('F'+focus);
+     stats.splice(0,4,['Joint angle',fmt(n.angle*180/Math.PI,2)+'°'],['Pin distance',fmt(1000*n.length,1)+' mm'],['Signed moment arm',fmt(n.lever*1000,1)+' mm'],['Hydraulic torque',fmt(F*n.lever,1)+' N·m'])
+   }
+   $('numbers').innerHTML=stats.map(([n,x])=>'<div><span>'+n+'</span><b>'+x+'</b></div>').join('')
+ }
+ return {scene,mount,render,pose}
+})();
+
+const scene=mech.scene;
+function chart(title,unit,lines,opt={}){const i=plots.length;plots.push({title,unit,lines,...opt});$('grid').insertAdjacentHTML('beforeend',`<section class="card"><div class="heading"><h3>${title}</h3><small>${unit}${opt.log?' · log scale':''}</small></div><div class="legend">${lines.map((l,j)=>`<span><i class="sw" style="border-color:${l.c};border-top-style:${l.dash?'dashed':'solid'}"></i>${l.name} <b id="val${i}_${j}"></b></span>`).join('')}</div><div class="plot" id="plot${i}"><canvas aria-label="${title} in ${unit}" role="img"></canvas><i class="hair"></i>${lines.map(l=>`<i class="dot" style="background:${l.c}"></i>`).join('')}</div></section>`)}
+function table(title,head,rows){$('report').innerHTML=`<section class="panel tablewrap" style="padding:0"><div class="heading"><h3>${title}</h3></div><table><thead><tr>${head.map(n=>`<th>${n}</th>`).join('')}</tr></thead><tbody>${rows.map(r=>`<tr>${r.map(c=>`<td>${c}</td>`).join('')}</tr>`).join('')}</tbody></table></section>`}
+const stages=[
+ ['Stroke plan','(8)','vₚ','vp_mm_s','mm/s',1],
+ ['Virtual reference','(17–19)','δ','delta_mm','mm',1],
+ ['Mechanical law','(26–27)','‖τc‖','tau_c_norm','N·m',1],
+ ['Hydraulic drive','(29–32)','‖wₕ‖','wh_norm','N·m',2],
+ ['Robot & face','(4)','fₙ','fn_N','N',1]
+];
+function route(){
+ $('route').innerHTML=tab!==0?'':'<div class="path" role="group" aria-label="Controller signal path">'+stages.map(([n,eq],i)=>`<button aria-pressed="${i===block}"><span class="eq">${eq}</span>${n}<output id="stage${i}"></output></button>`).join('')+'</div><div class="feedback"><span>↶ &nbsp; Feedback to controller &nbsp; q, v, Fₕ &nbsp; · &nbsp; Wall force is logged for evaluation.</span><span>Choose a block to inspect its signals below.</span></div>';
+ $('route').querySelectorAll('button').forEach((el,i)=>el.onclick=()=>{pause();block=i;build();seek(ms)});
+}
+function build(){
+ plotSizer.disconnect();route();
+ const id=key(),r=meta(id),L=(k,n,c,d)=>line(id,k,n,c,d),sh={shade:[7500,8000]},sw={shade:[2000,7000]},g=$('grid');plots=[];g.className='grid'+(tab===0?' over':'');g.innerHTML=tab===0?scene:'';$('report').innerHTML='';let note='';
+ if(tab===0){
+  chart('Normal contact force','N',[L('fn_N','Wall'),L('spring_N','Spring',1,true)],{...sh,ref:[r.target_N,'Equilibrium']});
+  chart('Tangential travel','mm',[L('z_mm','Actual'),L('zd_mm','Plan',1,true)],sw);
+  if(block===0){
+   chart('Planned sweep speed','mm/s',[L('vp_mm_s','vₚ')],sw);chart('Loading schedule','fraction',[L('beta','β',1)],{digits:3});
+  }else if(block===1){
+   chart('Virtual reference','mm',[L('delta_mm','δ'),L('lo_mm','Lower',4,true),L('hi_mm','Upper',4,true)],{band:true});
+   chart('Normalized displacement','dimensionless',[L('xi','ξ',2)],{digits:4});
+  }else if(block===2){
+   chart('Torque command and response','N·m',[L('tau_c_norm','‖τc‖',1,true),L('tau_h_norm','‖τₕ‖')]);
+   chart('Joint tracking error','rad/s',[L('s_norm','‖s‖ · reconstructed')],{digits:4});
+  }else if(block===3){
+   chart('Cylinder force norms','N',[L('fc_norm','Command',1,true),L('fh_norm','Actual')]);
+   chart('Transmitted torque error','N·m',[L('wh_norm','‖wₕ‖',2)],sh);
+  }else{
+   chart('Tangential error','mm',[L('et_mm','eₜ',2)],sw);
+   chart('Joint tracking error','rad/s',[L('s_norm','‖s‖ · reconstructed')],{digits:4});
+  }
+  note=`<strong>${faceMap[face]} face · Design ${design}.</strong> The specified clearance is ${r.g0_mm} mm and the face stiffness is ${r.ke_N_mm} N/mm. The hold mean is <strong>${fmt(r.hold_N,1)} N</strong> against a predicted ${fmt(r.target_N,1)} N. The force plot highlights the hold window. The travel plot highlights the commanded sweep. The mechanical law uses the stored unloaded record. The Learning view compares two updates from a shared nominal estimate.`;
+ }
+ if(tab===1){
+  chart('Moving offset interval','mm',[L('delta_mm','δ'),L('lo_mm','Lower',4,true),L('hi_mm','Upper',4,true)],{band:true});
+  chart('Normalized offset and barrier','dimensionless',[L('xi','ξ'),L('barrier','B(ξ)',2,true)],{digits:3});
+  chart('Offset adjustment','mm',[L('backoff_mm','c − δ',1),L('margin_mm','Nearest bound')]);
+  chart('Face reactions','N',faces.map((f,j)=>line(design+f,'fn_N',faceMap[f],[1,0,2][j],j===0)),{...sh,ref:[1500,'Hold limit']});
+  note=`<strong>Design ${design}.</strong> ${design==='A'?'Equation (63) gives the full interval (100, 170) mm at 7.5 N/mm.':'The selected interval (210, 240) mm lies inside (100, 242.73) mm at 5.5 N/mm.'} The ${faceMap[face].toLowerCase()} case has a minimum margin of ${fmt(r.margin_mm)} mm and a maximum |ξ| of ${fmt(r.xi_max,3)}. This is a sampled check of the offset constraint. The 1500 N force criterion applies to the hold.`;
+ }
+ if(tab<2)table('Table I  ·  Hold means and equilibrium predictions',['Face','g₀ (mm)','kₑ (N/mm)','A predicted (N)','A hold (N)','B predicted (N)','B hold (N)'],faces.map(f=>{let a=meta('A'+f),b=meta('B'+f);return[faceMap[f],a.g0_mm,a.ke_N_mm,...[a.target_N,a.hold_N,b.target_N,b.hold_N].map(n=>fmt(n,1))]}));
+ if(tab===2){
+  const imp=(name,n,c,d)=>line(name,'fn_N',n,c,d);
+  chart('Loading duration','N',[imp('short','0.25 s',1,true),imp('slow','2.75 s',0)]);
+  chart('Barrier feedback at 2.75 s','N',[imp('slow','Enabled',0),imp('open','Disabled',5,true)],{shade:[25,30]});
+  chart('Time-step sensitivity','N',[imp('slow','1 ms',0),imp('half','0.5 ms',2,true)]);
+  chart('Signed gap at 2.75 s','mm',[line('slow','gap_mm','Enabled'),line('open','gap_mm','Disabled',5,true)],{digits:4});
+  note='<strong>The longer loading ramp accounts for most of the early peak reduction.</strong> The first local peaks were 915.9 N at 10 ms and 83.0 N at 9 ms. The fast ramp reached its 100 ms window maximum at 99 ms. At a fixed 2.75 s, the two feedback choices differ by 0.38 N. Halving the time step changes the enabled peak by 1.22 N. These records do not resolve a separate impact advantage of barrier feedback. The shaded 5 ms interval marks a brief unloading.';
+  table('Hard face  ·  Contact onset and peak windows',['Ramp / feedback','Step (ms)','Onset (s)','First local peak (N)','Time to peak (ms)','Max in 100 ms (N)','Full peak (N)','Max 10 ms rise (kN/s)'],['short','slow','open','half'].map(k=>{let m=meta(k);return[`${m.Tc_s} s / ${k==='open'?'off':'on'}`,m.dt_ms,fmt(m.touch_s,3),fmt(m.first_local_N),fmt(m.first_local_ms,1),fmt(m.early_N),fmt(m.peak_N),fmt(m.rise_kN_s)]}));
+ }
+ if(tab===3){
+  const pair=k=>[line('online',k,'Online only',1,true),line('history',k,'Composite',0)];
+  chart('Relative record residual','ratio',pair('rt'),{log:true,digits:5});chart('Held-out torque RMS','N·m',pair('valid_Nm'),{log:true,digits:3});
+  chart('Tangential error','mm',pair('et_mm'),sw);chart('Scaled parameter error norm','scaled units',pair('theta_error'));
+  note='<strong>Held-out torque RMS error falls by 97.9%.</strong> The sweep RMS error falls by 59.2%, while the mean hold force changes by less than 1 N. The remaining parameter error prevents a claim of exact recovery. Shading marks the sweep. Both methods use the same 17-dimensional basis and nominal initialization.';
+  table('Matched initialization  ·  120 unloaded training windows, 120 held-out windows',['Update','Final validation RMS (N·m)','Sweep RMS (mm)','Final parameter error','Hold mean (N)'],['online','history'].map(k=>{let m=meta(k);return[k==='online'?'Online only':'Composite',fmt(m.valid_end_Nm,3),fmt(m.et_sweep_mm),fmt(m.theta_err_end),fmt(m.hold_N)]}));
+ }
+ if(tab===4){
+  const h=(k,n,c,d)=>L(k+cyl,n,c,d);
+  chart('Axial cylinder force','N',[h('F','Actual'),h('Ff','Filtered',1,true),h('Fc','Command',2,true)]);
+  chart('Chamber pressures','MPa',[h('pa','Chamber A'),h('pb','Chamber B',1,true)]);
+  chart('Valve command','unit scale',[h('valve','Command',2)],{digits:4});
+  chart('Cylinder tracking errors','N',[h('zf','Filter'),h('zh','Servo',2)],sh);
+  chart('Delivered torque error','N·m',[L('wh_norm','‖wₕ‖',1)],sh);chart('Normal force imbalance','N',[L('balance_N','kₙ eₙ − fₙ',3)],sh);
+  note=`<strong>Design ${design} · ${faceMap[face]} face.</strong> Across all three cylinders, the pooled RMS filter and servo errors are ${fmt(r.zf_rms_N)} and ${fmt(r.zh_rms_N)} N. The pooled torque error is ${fmt(r.wh_rms_Nm)} N·m over the replay and ${fmt(r.wh_hold_Nm)} N·m during the shaded hold window. The norm plotted above is instantaneous. The mean signed force imbalance in the hold is ${fmt(r.hold_balance_N)} N.`;
+ }
+ if(tab===5){
+  g.className='grid over';g.innerHTML=scene.replace('Arm assembly','Particle test');
+  const group=k=>[line('weak',k,'Nom. 2.4 N'),line('strong',k,'Nom. 5.2 N',1,true),line('hard',k,'Hard 5.2 N',2)];
+  chart('Particles cleared','count',group('cleared'),{digits:0,step:true});chart('Broken bonds','count',group('broken'),{digits:0,step:true});chart('Combined normal load','N',group('normal_N'),sh);chart('Particle reaction along x','N',group('grainFx'));
+  note='<strong>On the nominal face, 108 and 96 particles cleared.</strong> Only this pair isolates bond strength. The hard case also changes clearance and stiffness. Detached centers count only after passing 100 mm below the original layer. Reaction forces reach the drum one solver step later. Displayed positions are interpolated from AGX samples at 10 ms intervals.';
+  table('Removal check  ·  Coupled reactions',['Face','Break force (N)','Cleared / 120','Mean combined load (N)','Peak (N)'],['weak','strong','hard'].map(k=>[k==='hard'?'Hard':'Nominal',k==='weak'?'2.4':'5.2',meta(k).cleared,fmt(meta(k).hold_N,1),fmt(meta(k).peak_N,1)]));
+ }
+ if(tab>=6)note=addedViews();
+ if([0,5,9].includes(tab))mech.mount()
+ englishInsight=note;$('figure').hidden=!art[tab];if(art[tab]){$('figure').href='viewer/figures/'+art[tab]+'.pdf';$('figure').textContent='Fig. '+(tab===9?'S1':tab===5?'S2':art[tab].slice(3,5))+' · Vector PDF ↗'}
+ localizePanel();observeRigLanguage(()=>chinese);
+ plots.forEach((p,i)=>{const box=$('plot'+i);p.box=box;p.canvas=box.querySelector('canvas');p.cursor=box.querySelector('.hair');p.dots=box.querySelectorAll('.dot');p.labels=p.lines.map((_,j)=>$('val'+i+'_'+j));
+ const point=e=>{let u=e.clientX-box.getBoundingClientRect().left;if(u<p.l-4||u>p.l+p.w+4)return;pause();seek((u-p.l)/p.w*span())};box.onpointermove=e=>{if(e.pointerType==='mouse')point(e)};box.onclick=point;draw(p);plotSizer.observe(box)});
+}
+const span=()=>tab===2?100:tab===6?12000:tab===9?19000:8000,quantum=()=>tab===2?.5:1,finish=()=>tab===6?12000:tab===8?7998:span()-quantum();
+function nice(v){let ten=10**Math.floor(Math.log10(v));return [1,2,2.5,5,10].find(k=>k*ten>=v)*ten}
+function draw(p){
+ const cv=p.canvas,W=cv.clientWidth,H=cv.clientHeight,dpr=Math.max(1,window.devicePixelRatio),ctx=cv.getContext('2d');if(W<50)return;
+ p.canvasW=W;p.canvasH=H;cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);ctx.scale(dpr,dpr);const l=p.local?76:51,w=W-l-13,top=13,h=H-top-39,tf=p.log?x=>Math.log10(Math.max(x,1e-12)):x=>x;
+ let mn=Infinity,mx=-Infinity;for(const a of p.lines)for(const n of a.v.subarray(p.start||0)){const y=tf(n);mn=Math.min(mn,y);mx=Math.max(mx,y)}if(p.ref){mx=Math.max(mx,p.ref[0]);mn=Math.min(mn,p.ref[0])}
+ if(!p.log&&!p.local){mn=Math.min(mn,0);mx=Math.max(mx,0)}if(mx-mn<1e-10){mn-=.5;mx+=.5}
+ const step=p.log?1:nice((mx-mn)/4.5),lo=Math.floor(mn/step+1e-8)*step,hi=Math.ceil(mx/step-1e-8)*step,range=hi-lo||1;
+ const X=t=>l+t/span()*w,Y=v=>top+h-h*(tf(v)-lo)/range;Object.assign(p,{l,w,h,top,X,Y});
+ function path(points,stroke,width=1,dash=[]){ctx.beginPath();ctx.strokeStyle=stroke;ctx.lineWidth=width;ctx.setLineDash(dash);points.forEach(([a,b],i)=>i?ctx.lineTo(a,b):ctx.moveTo(a,b));ctx.stroke()}
+ function text(t,x,y,align='center',color='#425968'){ctx.fillStyle=color;ctx.textAlign=align;ctx.fillText(t,x,y)}
+ ctx.font='13px "Times New Roman",serif';ctx.lineJoin='round';ctx.lineCap='round';
+ if(p.shade){ctx.fillStyle='#e7f2f6';ctx.fillRect(X(p.shade[0]),top,X(p.shade[1])-X(p.shade[0]),h)}
+ if(p.band){ctx.beginPath();let a=p.lines[1].v,b=p.lines[2].v;for(let i=0;i<a.length;i++)ctx.lineTo(X(i),Y(a[i]));for(let i=b.length-1;i>=0;i--)ctx.lineTo(X(i),Y(b[i]));ctx.closePath();ctx.fillStyle='#e0eff3';ctx.fill()}
+ for(let j=0;j<=Math.round(range/step);j++){let z=lo+step*j,y=top+h-h*(z-lo)/range;path([[l-3,y],[l+w,y]],'#dbe4e8',.8);text(Math.abs(z)>0&&!p.log&&Math.abs(z)<.001?Number(z).toExponential(p.local?4:1):String(Number((p.log?10**z:z).toPrecision(6))),l-7,y+4,'right')}
+ const ticks=tab===2?[0,20,40,60,80,100]:tab===6?[0,3,6,9,12]:tab===9?[0,3.5,8.25,12.25,17,19]:[0,2,4,6,8];for(let n of ticks){let x=X(n*(tab===2?1:1000));path([[x,top+h],[x,top+h+3]],C[5]);text(n,x,top+h+16)}
+ path([[l,top-5],[l,top+h],[l+w+5,top+h]],C[5],1);path([[l-2.5,top],[l,top-5],[l+2.5,top]],C[5]);path([[l+w,top+h-2.5],[l+w+5,top+h],[l+w,top+h+2.5]],C[5]);
+ text(tr(tab===2?'Time from first contact (ms)':'Time (s)'),l+w/2,H-3,'center',C[5]);
+ if(p.ref){const y=Y(p.ref[0]);path([[l,y],[l+w,y]],'#aa391e',1,[5,3]);text(tr(p.ref[1])+'  '+fmt(p.ref[0],0)+' N',l+w-5,y>top+14?y-5:y+15,'right','#aa391e')}
+ for(const a of p.lines){ctx.beginPath();ctx.strokeStyle=a.c;ctx.lineWidth=a.dash?1.45:1.8;ctx.setLineDash(a.dash?[6,4]:[]);const v=a.v;ctx.moveTo(X(p.start||0),Y(v[p.start||0]));for(let j=(p.start||0)+1;j<v.length;j++){const x=X(j*a.dt);if(p.step&&v[j]!==v[j-1])ctx.lineTo(x,Y(v[j-1]));ctx.lineTo(x,Y(v[j]))}ctx.stroke()}
+}
+function at(a,t){return Math.min(a.v.length-1,Math.floor(t/a.dt))}
+function seek(t){
+ ms=clip(Math.round(t/quantum())*quantum(),0,finish());$('scrub').value=ms;$('clock').textContent=tab===2?fmt(ms,1)+' ms':fmt(ms/1000,3)+' s';
+ $('stage').textContent=tr(tab===6?Math.floor(ms/100)+' / 120 windows · rank '+vec('prefix','rank')[Math.floor(ms/100)]+'/17':tab===9?(ms<3500?'Normal approach':ms<8250?'Vertical descent':ms<12250?'Smooth transition':ms<17000?'Lower incline':ms<18500?'Settling':'Hold measurement'):tab===2?'Relative to first contact · 1 N threshold':ms<400?'Initial state':ms<2000?'Normal approach':ms<7000?'Tangential sweep':ms<7500?'Settling':'Hold measurement');
+ if([0,5,9].includes(tab))mech.render();
+ if(tab===0){stages.forEach(([, ,symbol,k,units,digits],i)=>$('stage'+i).textContent=symbol+' = '+fmt(vec(key(),k)[ms],digits)+' '+units)}plots.forEach(p=>{Object.assign(p.cursor.style,{left:p.X(ms)+'px',top:p.top+'px',height:p.h+'px'});p.lines.forEach((a,j)=>{const idx=at(a,ms),v=a.v[idx];p.dots[j].hidden=ms<(p.start||0);p.labels[j].textContent=p.dots[j].hidden?'—':(p.local&&Math.abs(v)<.001&&v!==0?v.toExponential(5):fmt(v,p.digits??2));Object.assign(p.dots[j].style,{left:p.X(idx*a.dt)+'px',top:p.Y(v)+'px'})})})
+}
+function updatePlay(){$('play').textContent=active?(chinese?'Ⅱ 暂停':'Ⅱ Pause'):(chinese?'▶ 播放':'▶ Play')}
+function pause(){active=false;cancelAnimationFrame(frame);updatePlay()}
+function advance(now){if(!active)return;pos+=Math.min(100,now-last)*speed;last=now;seek(pos);if(pos>=finish())pause();else frame=requestAnimationFrame(advance)}
+function toggle(){if(active)return pause();if(ms>=finish())seek(0);active=true;pos=ms;last=performance.now();updatePlay();frame=requestAnimationFrame(advance)}
+const timeStore={straight:2000,impact:20,free:6000,long:6300,grains:2170},group=t=>({2:'impact',6:'free',9:'long',5:'grains'})[t]||'straight';
+function syncVideoLink(){
+  $('mini').href='clips.html'+(chinese?'':'?lang=en')+'#'+(tab===9?'path':tab===5?'particles':'wall');
+}
+function render(next){pause();if($('movie'))$('movie').pause();if(group(tab)!==group(next)){timeStore[group(tab)]=ms;ms=timeStore[group(next)];speed=next===2?.02:1}tab=next;
+ syncVideoLink();
+ $('transport').hidden=tab>=10;document.querySelector('.sub').hidden=tab>=10;
+ $('topic').textContent=titles[tab];$('intro').textContent=intros[tab];document.querySelectorAll('header [data-tab]').forEach(el=>el.setAttribute('aria-pressed',+el.dataset.tab===tab));
+ $('tools').innerHTML=([0,1,4].includes(tab)?selectBox('Design','design',{A:'A · Eq. (63)',B:'B · Selected'},design):'')+([0,1,4].includes(tab)?selectBox('Face','face',faceMap,face):'')+(tab===4?selectBox('Cylinder','cyl',{'1':'C1 · Boom','2':'C2 · Arm','3':'C3 · Brush'},cyl):'');
+ if(tab===6||tab===10)$('tools').innerHTML=(tab===6?selectBox('Joint','joint',{'1':'Boom','2':'Arm','3':'Brush'},joint):'')+selectBox('Coordinate','mode',modes,mode);
+ if(tab===7||tab===8)$('tools').innerHTML=selectBox('Run','run',runs,run)+(tab===8?selectBox('Terms','diagnostic',{normal:'Normal force balance',other:'Joint, tangent and learning'},diagnostic):'');
+ if(tab===9)$('tools').innerHTML=selectBox('Signals','zoom',{full:'Overview',detail:'Join details'},zoom);
+ if([0,5,9].includes(tab)){
+   $('tools').insertAdjacentHTML('beforeend','<button class="mainfilm" id="watch">▶ Case clip</button>');
+   $('watch').onclick=()=>openClip(tab)
+ }
+ for(const [id,set] of Object.entries({joint:v=>joint=v,mode:v=>mode=v,run:v=>run=v,diagnostic:v=>diagnostic=v,zoom:v=>zoom=v})){if($(id))$(id).onchange=e=>{set(e.target.value);render(tab)}}
+ if($('face'))$('face').onchange=e=>{face=e.target.value;render(tab)};if($('cyl'))$('cyl').onchange=e=>{cyl=e.target.value;render(tab)};if($('design'))$('design').onchange=e=>{design=e.target.value;render(tab)};
+ $('speed').innerHTML=(tab===2?[.01,.02,.05,.1]:[.1,.25,.5,1,2]).map(n=>`<option value="${n}" ${speed===n?'selected':''}>${n}×</option>`).join('');
+ $('scrub').step=quantum();$('scrub').max=finish();let marks=tab===5?[[0,'Start'],...[['grainFx','Particle contact'],['broken','First break'],['cleared','First clearance']].filter(([k])=>k in meta('weak').events).map(([k,label])=>[meta('weak').events[k],label]),[2750,'Fall'],[7500,'Hold'],[7999,'Last']]:tab===6?[[0,'Start'],[600,'Rank 17'],[3000,'3 s'],[6000,'6 s'],[9000,'9 s'],[12000,'Final fit']]:tab===9?[[0,'Start'],[3500,'Vertical'],[8250,'First join'],[10250,'Mid-bend'],[12250,'Lower slope'],[17000,'Hold'],[18999,'Last']]:tab===2?[[0,'Onset'],[25,'25 ms'],[50,'50 ms'],[75,'75 ms'],[99.5,'Last']]:[[0,'Start'],[400,'Load'],...([0,1,4].includes(tab)?[[Math.round(meta(key()).touch_s*1000),'Contact']]:[]),[2000,'Sweep'],[7500,'Hold'],[7999,'Last']];
+ $('marks').innerHTML=marks.map(([n,k])=>`<button data-time="${n}">${k}</button>`).join('');$('marks').querySelectorAll('button').forEach(b=>b.onclick=()=>{pause();seek(+b.dataset.time)});build();seek(ms)
+}
+function go(n){render(n);history.replaceState(null,'','#'+routeIds[n])}
+const demos=[0,9,5],secondary=order.filter(id=>!demos.includes(id));
+const clips={0:'wall.mp4',9:'path.mp4',5:'particles.mp4'};
+function openClip(id){
+ pause();if($('movie'))$('movie').pause();
+ const v=$('clipVideo');v.src=clips[id];
+ $('clipName').textContent=tr(names[id]);
+ $('clipSave').href=clips[id];$('clipSave').textContent=tr('Download clip ↓');
+ $('clipClose').textContent=tr('Back to simulation');
+ $('clipPanel').showModal();v.play().catch(()=>{})
+}
+$('clipClose').onclick=()=>$('clipPanel').close();
+$('clipPanel').onclose=()=>{const v=$('clipVideo');v.pause();v.removeAttribute('src');v.load()};
+$('cases').innerHTML=demos.map((id,i)=>'<button data-tab="'+id+'"><span class="idx">0'+(i+1)+'</span><strong>'+names[id]+'</strong><small>'+['Straight wall','Wall to incline','Bonded layer'][i]+'</small><time>'+[8,19,8][i]+' s</time></button>').join('');
+$('tabs').innerHTML=secondary.map(id=>'<button data-tab="'+id+'">'+names[id]+'</button>').join('');
+document.querySelectorAll('header [data-tab]').forEach(el=>el.onclick=()=>go(+el.dataset.tab));
+$('flow').innerHTML=order.map(i=>`<button data-tab="${i}">${names[i]}</button>`).join(' ');$('flow').querySelectorAll('button').forEach(b=>b.onclick=()=>{go(+b.dataset.tab);scrollTo(0,0)});
+$('play').onclick=toggle;$('speed').onchange=e=>speed=+e.target.value;$('scrub').oninput=e=>{pause();seek(+e.target.value)};
+$('csv').onclick=()=>{const uniq=new Map;plots.forEach(p=>p.lines.forEach(a=>uniq.set(a.id+'__'+a.k,a)));let rows=[[(tab===2?'from_contact_ms':'time_s'),...uniq.keys()].join(',')];for(let t=0;t<=finish();t+=(tab===2?quantum():10)){rows.push([tab===2?t:t/1000,...Array.from(uniq.values(),a=>t%a.dt===0?a.v[at(a,t)]:'')].join(','))}const url=URL.createObjectURL(new Blob([rows.join('\r\n')],{type:'text/csv;charset=utf-8'})),a=document.createElement('a');a.href=url;a.download='hydraulic-cleaning-'+names[tab].toLowerCase().replace(' ','-')+([0,1,4].includes(tab)?'-'+key():'')+(tab===0?'-block'+(block+1):tab===4?'-C'+cyl:'')+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),5000)};
+const plotSizer=new ResizeObserver(()=>{
+ const changed=plots.filter(p=>p.canvas.clientWidth!==p.canvasW||p.canvas.clientHeight!==p.canvasH);
+ if(changed.length){changed.forEach(draw);seek(ms)}
+});
+let resizeId;window.addEventListener('resize',()=>{cancelAnimationFrame(resizeId);resizeId=requestAnimationFrame(()=>{plots.forEach(draw);seek(ms)})});
+window.addEventListener('hashchange',()=>render(pageFromHash()));function pageFromHash(){const id=location.hash.slice(1);return routeIds.includes(id)?routeIds.indexOf(id):id==='path'?9:id==='particles'?5:0}render(pageFromHash());
+</script></body></html>

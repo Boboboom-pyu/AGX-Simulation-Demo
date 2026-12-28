@@ -1,57 +1,8 @@
-<!doctype html>
-<html lang="zh-CN">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>机电液复合学习 · AGX Simulation Demo</title>
-  <link rel="stylesheet" href="../assets/style.css">
-</head>
-<body class="composite">
-  <header>
-    <div class="wrap bar">
-      <a class="brand" href="../index.html">
-        <svg viewBox="0 0 42 42" width="36" height="36" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true">
-          <rect width="42" height="42" rx="10" fill="var(--accent)" stroke="none"/>
-          <path d="M6 31h16M14 31l-4-12L24 9l8 15" stroke-linecap="round"/>
-          <circle cx="10" cy="19" r="3" fill="var(--accent)"/><circle cx="24" cy="9" r="3" fill="var(--accent)"/>
-          <path d="M36 23q-1 12-13 7l8-7Z" stroke-width="2" fill="currentColor"/>
-        </svg>
-        AGX <span>Simulation Demo</span>
-      </a>
-      <button id="language">EN</button>
-      <a id="access" href="https://github.com/Boboboom-pyu/AGX-Simulation-Demo/issues/new?template=access.yml" target="_blank" rel="noopener"></a>
-    </div>
-  </header>
-  <main class="wrap">
-    <div class="study"><a id="back" href="../index.html">← 研究总览</a><span id="topic"></span></div>
-    <h1>机电液复合学习</h1>
-    <p id="question"></p>
-    <nav id="cases"></nav>
-    <section class="display">
-      <div class="screen">
-        <video controls muted playsinline preload="auto" id="movie"></video>
-        <div class="caption"><b id="scene"></b><span id="clock"></span></div>
-      </div>
-      <div class="panel">
-        <div class="panelHead"><strong id="plotTitle"></strong><div id="metrics"></div></div>
-        <div id="legend"></div>
-        <div class="graph">
-          <canvas id="chart" role="slider" tabindex="0" aria-valuemin="0"></canvas>
-        </div>
-        <div id="hint"></div>
-      </div>
-    </section>
-    <div id="events"></div>
-    <aside>
-      <strong id="label"></strong>
-      <div><b id="finding"></b><p id="note"></p></div>
-    </aside>
-    <footer><span id="scope"></span><a href="https://github.com/Boboboom-pyu/AGX-Simulation-Demo">GitHub ↗</a></footer>
-    <noscript>请启用 JavaScript 以查看交互回放。 Enable JavaScript to use this replay.</noscript>
-  </main>
-  <script>window.traces = {};</script>
-  <script src="traces.js"></script>
-  <script src="cases.js"></script>
-  <script src="../assets/replay.js"></script>
-</body>
-</html>
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>AGX · 复合学习 1.0</title><link rel="stylesheet" href="viewer/style.css">
+<body><main><header><b><a id="homeLink" href="../index.html" aria-label="AGX Simulation Demo" style="padding:0"><i>CL</i></a> <span id="title"></span></b><nav id="cases"></nav><button id="lang">EN</button></header>
+<div class="layout"><section><div id="stage"><canvas id="machine"></canvas><div id="view"></div><div id="phase"></div><span id="label"></span></div>
+<div class="bar"><button id="play"></button><input type="range" id="track" min="0" max="9" step=".0005" value="0"><output id="clock"></output><select id="speed"><option>0.1×</option><option>0.5×</option><option selected>1×</option><option>2×</option></select></div>
+<div id="stats"></div><div class="note"><strong id="conclusion"></strong><p id="note"></p></div></section>
+<aside><div class="row"><div id="modes"></div><button id="zoom"></button></div><div id="tabs"></div><div id="plots"></div></aside></div>
+<footer><span id="source"></span><span><a id="mini" href="clips.html"></a><a id="svg" target="_blank"></a><button id="film"></button><button id="all"></button></span></footer>
+<dialog><button id="close">✕</button><video controls playsinline></video></dialog></main><script src="../assets/arm.js"></script><script src="viewer/data.js"></script><script src="viewer/mechanism.js"></script><script src="viewer/ui.js"></script></body></html>

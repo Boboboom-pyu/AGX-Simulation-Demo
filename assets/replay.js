@@ -33,8 +33,9 @@ function show(reset) {
   colors = [getComputedStyle(document.body).getPropertyValue('--accent').trim(),'#c05c17','#4374bf'];
   el('language').textContent = L('EN','中文');
   el('access').textContent = L('申请资料 ↗','Request access ↗');
-  el('back').textContent = L('← 研究总览','← All studies');
-  el('back').href = document.querySelector('.brand').href = '../index.html' + (english ? '?lang=en' : '');
+  el('back').textContent = L('← 三维交互','← 3D replay');
+  el('back').href = 'index.html' + (english ? '?lang=en' : '') + '#' + key;
+  document.querySelector('.brand').href = '../index.html' + (english ? '?lang=en' : '');
   el('topic').textContent = info.topic;
   el('cases').ariaLabel = L('实验场景','Scenario');
   document.querySelector('h1').textContent = info.title;

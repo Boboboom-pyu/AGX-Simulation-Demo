@@ -17,16 +17,16 @@ Two studies use a three-joint hydraulic arm. The first asks what happens at the 
 
 ## Viewing the simulations
 
-Once GitHub Pages is enabled, the two previews open separate English replays. Share either link on its own. The [study directory](https://boboboom-pyu.github.io/AGX-Simulation-Demo/?lang=en) lists both studies.
+The two previews open separate English 3D replays. Share either link on its own. The [study directory](https://boboboom-pyu.github.io/AGX-Simulation-Demo/?lang=en) lists both studies.
 
 For offline use, select **Code → Download ZIP** and extract the entire archive. Open `cleaning/index.html` for the three cleaning cases or `composite/index.html` for the four learning and control cases. The root `index.html` is a directory. Keep the shared `assets/` folder in place.
 
-Select an event or drag on a plot to seek the video. Clips retain their original annotations and include speed changes.
+Use the timeline to examine the arm, joints and synchronized signals. Select **Video charts** for clips with event markers. Clips retain their original annotations and include speed changes.
 
-Values reported in the study notes come from full simulation logs. Downloadable plots use reduced, rounded samples. The browser replays existing runs without installing AGX or running a solver.
+Values reported in the study notes come from full simulation logs. The cleaning viewer interpolates sampled signals. Its CSV exports contain display values. The browser replays existing runs without installing AGX or running a solver.
 
 ## Research access
 
-This repository includes seven clips, selected measurements and browser code. [Request access](https://github.com/Boboboom-pyu/AGX-Simulation-Demo/issues/new?template=access.yml) to a specific solver project, controller implementation, model or full dataset. The maintainer reviews requests individually. **Issues are public.** Do not post contact details, credentials or unpublished results. If Issues are disabled, use your existing research contact with the maintainer.
+Public files include simplified display meshes, sampled signals, displayed parameter values, vector figures, seven clips, two reels and browser code. [Request access](https://github.com/Boboboom-pyu/AGX-Simulation-Demo/issues/new?template=access.yml) to a specific solver project, controller implementation, model or full dataset. The maintainer reviews requests individually. **Issues are public.** Do not post contact details, credentials or unpublished results. If Issues are disabled, use your existing research contact with the maintainer.
 
 The manuscripts, AGX binaries and licenses are excluded.
