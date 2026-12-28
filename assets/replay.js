@@ -30,7 +30,7 @@ function show(reset) {
   }
   document.documentElement.lang = english ? 'en' : 'zh-CN';
   document.title = scene.name + ' · ' + info.title + ' · AGX';
-  colors = [getComputedStyle(document.body).getPropertyValue('--accent').trim(),'#c05c17','#4374bf'];
+  colors = [getComputedStyle(document.body).getPropertyValue('--accent').trim(),document.body.classList.contains('composite')?'#ffbb56':'#c05c17','#4374bf'];
   el('language').textContent = L('EN','中文');
   el('access').textContent = L('申请资料 ↗','Request access ↗');
   el('back').textContent = L('← 三维交互','← 3D replay');
@@ -82,17 +82,22 @@ function setupPlot() {
 }
 
 const left = 49, right = 12;
+let eventSeek = null;
+function chartTime() {
+  if (eventSeek && video.paused && key===eventSeek.key && Math.abs(video.currentTime-eventSeek.frame)<0.00001) return eventSeek.time;
+  return Math.round(interpolate(scene.map,video.currentTime)*1e5)/1e5;
+}
 function draw() {
   if (!scene) return;
   const p = scene.plots[metric], cols = window.traces[key], ts = cols[0], end = ts.at(-1);
   // Media seeks can round the video clock to microseconds at a sharp load drop.
-  const t = Math.round(interpolate(scene.map, video.currentTime)*1e5)/1e5;
+  const t = chartTime(), timeLabel=t.toFixed(key==='drill'?4:3);
   const pre = video.currentTime < scene.map[0][0];
   el('clock').textContent = pre ? L('独立采集 ','Separate run ') + (video.currentTime*3).toFixed(2)+' / 12 s'
-    : L('仿真时间 ','Sim time ')+ t.toFixed(3)+' / '+end+' s';
+    : L('仿真时间 ','Sim time ')+ timeLabel+' / '+end+' s';
   el('hint').textContent = pre ? L('无载采集中 · 点击曲线进入闭环回放','Unloaded run · Select the chart for the closed loop')
     : (p.log ? L('对数轴 · ','Log scale · ') : '')+L('横轴为仿真时间 (s) · 拖动曲线定位','Simulation time (s) · Drag to seek');
-  canvas.setAttribute('aria-valuenow',t.toFixed(3));
+  canvas.setAttribute('aria-valuenow',timeLabel);
   canvas.setAttribute('aria-valuetext',el('clock').textContent);
   const w=canvas.clientWidth, h=canvas.clientHeight, dpr=window.devicePixelRatio || 1;
   if (canvas.width!==Math.round(w*dpr) || canvas.height!==Math.round(h*dpr)) {
@@ -105,6 +110,7 @@ function draw() {
   const scale = p.log ? Math.log10 : v=>v;
   const lo=scale(p.ticks[0]), hi=scale(p.ticks.at(-1));
   const y = a => 12+(h-40)*(hi-scale(a))/(hi-lo);
+  const dark = document.body.classList.contains('composite');
   ctx.font = '12px Segoe UI, sans-serif';
   ctx.textAlign='right';
   if (scene.band) {
@@ -112,13 +118,13 @@ function draw() {
     ctx.fillRect(x(scene.band[0]),12,x(scene.band[1])-x(scene.band[0]),h-40);
   }
   for (const a of p.ticks) {
-    ctx.fillStyle='#526678';
+    ctx.fillStyle=dark?'#a8c1d2':'#526678';
     ctx.fillText(a,left-8,y(a)+4);
-    ctx.fillStyle='#dae3e9';
+    ctx.fillStyle=dark?'#2b4558':'#dae3e9';
     ctx.fillRect(left,y(a),w-left-right,1);
   }
   ctx.textAlign='center';
-  ctx.fillStyle='#526678';
+  ctx.fillStyle=dark?'#a8c1d2':'#526678';
   for (let a=0; a<=end; a+=(end===19?4:end===9?1.5:2)) {
     if (end-a>=1) ctx.fillText(a,x(a),h-7);
   }
@@ -162,7 +168,11 @@ function draw() {
 }
 function seek(t) {
   video.pause();
-  video.currentTime = interpolate(scene.map,t,1);
+  const seconds = interpolate(scene.map,t,1);
+  // Preserve the exact chart sample at an event. The 32 fps reel can only show a whole frame.
+  const atEvent = document.body.classList.contains('composite') && scene.events.some(([event])=>event===t);
+  eventSeek = atEvent ? {key,time:t,frame:Math.ceil(seconds*32-1e-7)/32} : null;
+  video.currentTime = eventSeek ? eventSeek.frame : seconds;
   draw();
 }
 function pointer(event) {
@@ -172,7 +182,7 @@ function pointer(event) {
 canvas.onpointerdown = e=>{canvas.setPointerCapture(e.pointerId); pointer(e);};
 canvas.onpointermove = e=>{if(canvas.hasPointerCapture(e.pointerId)) pointer(e);};
 canvas.onkeydown = e=>{
-  const t = interpolate(scene.map,video.currentTime);
+  const t = chartTime();
   const times={ArrowLeft:t-0.1,ArrowRight:t+0.1,Home:0,End:scene.map.at(-1)[1]};
   if(Object.hasOwn(times,e.key)){e.preventDefault();seek(times[e.key]);}
 };
@@ -182,7 +192,7 @@ function tick(){
   draw();
   if(!video.paused) frame=requestAnimationFrame(tick);
 }
-video.onplay = ()=>{cancelAnimationFrame(frame);tick();};
+video.onplay = ()=>{eventSeek=null;cancelAnimationFrame(frame);tick();};
 video.onpause = ()=>{cancelAnimationFrame(frame);draw();};
 video.onseeked = video.onloadedmetadata = draw;
 video.onerror = ()=>{el('clock').textContent=L('请检查视频文件','Check the video file');};

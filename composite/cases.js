@@ -37,7 +37,7 @@ function cases(L) {
     drill: {
       name:L('水平地面钻孔','Ground drilling'),map:[[0,0],[3.75,3.75],[6.75,3.87],[12,9]],
       plots:[{title:force,unit:'N',labels:stiffness,ticks:[0,700,1400,2100,2800]}],
-      events:[[3.786,L('高刚度破层','Stiffer')],[4.343,L('低刚度破层','Softer')]],
+      events:[[3.786,L('高刚度破层','Stiffer')],[3.8175,L('再接触峰值','Recontact peak')],[4.343,L('低刚度破层','Softer')]],
       band:[3.786,4.343],
       result:L('将法向刚度由 3.2 提至 5.2 kN/m，钻头提前 0.557 s 触发破层。','Raising normal stiffness from 3.2 to 5.2 kN/m triggered breakthrough 0.557 s earlier.'),
       note:L('破层采用阈值退让模型。冲击峰值对仿真步长敏感，短片在首次破层附近放慢。','Breakthrough uses a threshold model. The peak depends on the simulation step. The first event is shown in slow motion.')

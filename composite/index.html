@@ -1,8 +1,63 @@
-<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>AGX · 复合学习 1.0</title><link rel="stylesheet" href="viewer/style.css">
-<body><main><header><b><a id="homeLink" href="../index.html" aria-label="AGX Simulation Demo" style="padding:0"><i>CL</i></a> <span id="title"></span></b><nav id="cases"></nav><button id="lang">EN</button></header>
-<div class="layout"><section><div id="stage"><canvas id="machine"></canvas><div id="view"></div><div id="phase"></div><span id="label"></span></div>
-<div class="bar"><button id="play"></button><input type="range" id="track" min="0" max="9" step=".0005" value="0"><output id="clock"></output><select id="speed"><option>0.1×</option><option>0.5×</option><option selected>1×</option><option>2×</option></select></div>
-<div id="stats"></div><div class="note"><strong id="conclusion"></strong><p id="note"></p></div></section>
-<aside><div class="row"><div id="modes"></div><button id="zoom"></button></div><div id="tabs"></div><div id="plots"></div></aside></div>
-<footer><span id="source"></span><span><a id="mini" href="clips.html"></a><a id="svg" target="_blank"></a><button id="film"></button><button id="all"></button></span></footer>
-<dialog><button id="close">✕</button><video controls playsinline></video></dialog></main><script src="../assets/arm.js"></script><script src="viewer/data.js"></script><script src="viewer/mechanism.js"></script><script src="viewer/ui.js"></script></body></html>
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AGX · 机电液复合学习</title>
+<link rel="stylesheet" href="viewer/style.css">
+</head>
+<body>
+<main>
+<header>
+  <a id="homeLink" href="../index.html">
+    <svg viewBox="0 0 42 42" width="39" height="39" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M5 35h17M14 35l-5-13L24 8l11 18M15 23l10-9 6 11"/>
+      <g fill="#0b1d2d"><circle cx="10" cy="22" r="4.4"/><circle cx="24" cy="9" r="4.4"/><circle cx="34" cy="27" r="4"/></g>
+    </svg>
+    <span><small>AGX &nbsp; / &nbsp; ELECTROHYDRAULICS</small><b id="title">机电液复合学习</b></span>
+  </a>
+  <nav id="cases"></nav>
+  <div class="actions"><button id="all"></button><button id="lang">EN</button></div>
+</header>
+<div class="layout">
+ <section class="viewer">
+  <div id="stage">
+    <canvas id="machine" tabindex="0"></canvas>
+    <div class="controls"><span id="phase"></span><div id="view"></div></div>
+    <div class="tools">
+      <button id="resetView"><svg viewBox="0 0 24 24"><path d="M4 11a8 8 0 1 1 2.3 7M4 4v7h7"/></svg></button>
+      <button id="expand"><svg viewBox="0 0 24 24"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></svg></button>
+    </div>
+    <span id="label"></span>
+  </div>
+  <div class="transport">
+    <div class="bar">
+      <button id="play" disabled>▶</button>
+      <output id="clock">0.000 s</output>
+      <div class="timeline"><input type="range" id="track" min="0" max="9" step=".0005" value="0"><span id="ticks"></span></div>
+      <span id="end">9 s</span>
+      <select id="speed"><option>0.04×</option><option>0.1×</option><option>0.5×</option><option selected>1×</option><option>2×</option></select>
+    </div>
+    <nav id="events"></nav>
+  </div>
+  <div id="stats"></div>
+ </section>
+ <aside>
+  <div class="row"><div id="modes"></div><button id="zoom"></button></div>
+  <div id="tabs"></div>
+  <div id="plots"></div>
+ </aside>
+</div>
+<footer>
+ <div class="note"><strong id="conclusion"></strong><p id="note"></p></div>
+ <div class="actions"><button id="film"></button><a id="mini" href="clips.html"></a><a id="svg" target="_blank" rel="noopener"></a></div>
+</footer>
+<div class="help"><span id="source"></span><span id="gesture"></span></div>
+<dialog><button id="close">✕</button><video controls playsinline preload="none"></video></dialog>
+</main>
+<script src="../assets/arm.js"></script>
+<script src="viewer/data.js"></script>
+<script src="viewer/mechanism.js"></script>
+<script src="viewer/ui.js"></script>
+</body>
+</html>
