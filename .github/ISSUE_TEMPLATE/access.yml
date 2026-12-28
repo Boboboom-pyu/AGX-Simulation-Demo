@@ -1,0 +1,36 @@
+name: 研究资料申请 / Research access
+description: 申请选定模块的受限研究资料。Requests are reviewed individually.
+title: "[Access] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **本申请公开可见。This request is public.** 请勿填写私人邮箱、电话、凭证或未发表的研究细节。Do not post personal contact details, credentials or confidential material. Your GitHub account identifies this request.
+  - type: dropdown
+    id: module
+    attributes:
+      label: 研究模块 / Study
+      multiple: true
+      options:
+        - 01 Hydraulic cleaning
+        - 02 Composite learning
+    validations:
+      required: true
+  - type: dropdown
+    id: material
+    attributes:
+      label: 所需资料 / Materials
+      multiple: true
+      options:
+        - Controller implementation
+        - Simulation model and configuration
+        - Full experimental traces
+    validations:
+      required: true
+  - type: textarea
+    id: purpose
+    attributes:
+      label: 使用目的 / Intended use
+      description: 简述希望复现或比较的工况。Briefly name the experiment or comparison you need.
+    validations:
+      required: true

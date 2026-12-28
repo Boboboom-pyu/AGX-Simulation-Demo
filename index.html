@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AGX Simulation Demo</title>
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body class="directory">
+  <header>
+    <div class="wrap bar">
+      <a class="brand" href="index.html">
+        <svg viewBox="0 0 42 42" width="36" height="36" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true">
+          <rect width="42" height="42" rx="10" fill="var(--accent)" stroke="none"/>
+          <path d="M6 31h16M14 31l-4-12L24 9l8 15" stroke-linecap="round"/>
+          <circle cx="10" cy="19" r="3" fill="var(--accent)"/><circle cx="24" cy="9" r="3" fill="var(--accent)"/>
+          <path d="M36 23q-1 12-13 7l8-7Z" stroke-width="2" fill="currentColor"/>
+        </svg>
+        AGX <span>Simulation Demo</span>
+      </a>
+      <button id="language">EN</button>
+      <a id="access" data-en="Request access ↗" href="https://github.com/Boboboom-pyu/AGX-Simulation-Demo/issues/new?template=access.yml" target="_blank" rel="noopener">申请资料 ↗</a>
+    </div>
+  </header>
+  <main class="wrap">
+    <h1 data-en="Hydraulic manipulator studies">液压机械臂仿真研究</h1>
+    <p id="question" data-en="Choose a study to explore its videos and synchronized measurements.">选择一项研究，查看独立的仿真短片与同步曲线。</p>
+    <div class="catalog">
+      <a class="card cleaning" href="cleaning/index.html">
+        <img src="cleaning/preview.jpg" alt="">
+        <div>
+          <small data-en="01　TASK PERFORMANCE　/　3 CASES">01　作业表现　/　3 个算例</small>
+          <h2 data-en="Hydraulic cleaning and contact control">液压清扫与接触控制</h2>
+          <p data-en="Follow the brush around the wall transition. Compare normal load, tracking error and particle removal.">跟随滚刷从竖墙进入斜坡，观察接触载荷与切向误差，再比较两种黏附强度下的颗粒清除量。</p>
+          <b data-en="Explore cleaning →">进入清扫演示 →</b>
+        </div>
+      </a>
+      <a class="card composite" href="composite/index.html">
+        <img src="composite/preview.jpg" alt="">
+        <div>
+          <small data-en="02　CONTROLLER VALIDATION　/　4 CASES">02　控制验证　/　4 个算例</small>
+          <h2 data-en="Electrohydraulic composite learning">机电液复合学习</h2>
+          <p data-en="Compare predictions during a dwell, inspect contact residuals and test stiffness settings for drilling and grading.">比较停驻期间的参数误差和力矩预测，检查接触残差，再看钻孔和刷坡对法向刚度的不同需求。</p>
+          <b data-en="Explore composite learning →">进入复合学习演示 →</b>
+        </div>
+      </a>
+    </div>
+    <footer>
+      <span data-en="Public replays use sampled measurements. Access requests are reviewed separately for each study.">公开回放使用抽样数据。完整研究资料按项目单独申请。</span>
+      <a href="https://github.com/Boboboom-pyu/AGX-Simulation-Demo">GitHub ↗</a>
+    </footer>
+  </main>
+  <script>
+    // Keep links to the original combined replay working.
+    function redirectLegacy() {
+      const id = location.hash.slice(1);
+      const folder = ['wall','path','particles'].includes(id) ? 'cleaning' :
+        ['learning','balance','drill','slope'].includes(id) ? 'composite' : null;
+      if (folder) location.replace(folder + '/index.html' + location.search + location.hash);
+    }
+    redirectLegacy();
+    window.addEventListener('hashchange',redirectLegacy);
+    const en = new URLSearchParams(location.search).get('lang') === 'en';
+    if (en) {
+      document.documentElement.lang = 'en';
+      document.querySelectorAll('[data-en]').forEach(node=>node.textContent=node.dataset.en);
+      document.querySelectorAll('.card').forEach(link=>link.search='?lang=en');
+      document.getElementById('language').textContent = '中文';
+    }
+    document.getElementById('language').onclick = () => location.search = en ? '' : '?lang=en';
+  </script>
+</body>
+</html>

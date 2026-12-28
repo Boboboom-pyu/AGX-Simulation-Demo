@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>液压清扫与接触控制 · AGX Simulation Demo</title>
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body class="cleaning">
+  <header>
+    <div class="wrap bar">
+      <a class="brand" href="../index.html">
+        <svg viewBox="0 0 42 42" width="36" height="36" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true">
+          <rect width="42" height="42" rx="10" fill="var(--accent)" stroke="none"/>
+          <path d="M6 31h16M14 31l-4-12L24 9l8 15" stroke-linecap="round"/>
+          <circle cx="10" cy="19" r="3" fill="var(--accent)"/><circle cx="24" cy="9" r="3" fill="var(--accent)"/>
+          <path d="M36 23q-1 12-13 7l8-7Z" stroke-width="2" fill="currentColor"/>
+        </svg>
+        AGX <span>Simulation Demo</span>
+      </a>
+      <button id="language">EN</button>
+      <a id="access" href="https://github.com/Boboboom-pyu/AGX-Simulation-Demo/issues/new?template=access.yml" target="_blank" rel="noopener"></a>
+    </div>
+  </header>
+  <main class="wrap">
+    <div class="study"><a id="back" href="../index.html">← 研究总览</a><span id="topic"></span></div>
+    <h1>液压清扫与接触控制</h1>
+    <p id="question"></p>
+    <nav id="cases"></nav>
+    <section class="display">
+      <div class="screen">
+        <video controls muted playsinline preload="auto" id="movie"></video>
+        <div class="caption"><b id="scene"></b><span id="clock"></span></div>
+      </div>
+      <div class="panel">
+        <div class="panelHead"><strong id="plotTitle"></strong><div id="metrics"></div></div>
+        <div id="legend"></div>
+        <div class="graph">
+          <canvas id="chart" role="slider" tabindex="0" aria-valuemin="0"></canvas>
+        </div>
+        <div id="hint"></div>
+      </div>
+    </section>
+    <div id="events"></div>
+    <aside>
+      <strong id="label"></strong>
+      <div><b id="finding"></b><p id="note"></p></div>
+    </aside>
+    <footer><span id="scope"></span><a href="https://github.com/Boboboom-pyu/AGX-Simulation-Demo">GitHub ↗</a></footer>
+    <noscript>请启用 JavaScript 以查看交互回放。 Enable JavaScript to use this replay.</noscript>
+  </main>
+  <script>window.traces = {};</script>
+  <script src="traces.js"></script>
+  <script src="cases.js"></script>
+  <script src="../assets/replay.js"></script>
+</body>
+</html>
